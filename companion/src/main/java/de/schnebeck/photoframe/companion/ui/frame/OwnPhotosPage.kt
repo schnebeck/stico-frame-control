@@ -1,0 +1,164 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.companion.ui.frame
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import android.net.Uri
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.schnebeck.photoframe.companion.R
+import de.schnebeck.photoframe.companion.data.SendProblem
+import de.schnebeck.photoframe.companion.ui.RemotePicture
+import de.schnebeck.photoframe.domain.model.Interlude
+import de.schnebeck.photoframe.ui.settings.rows.GroupTitle
+
+private const val MAX_PICKED = 30
+private val CellSize = 104.dp
+private val CellSpacing = 4.dp
+private val PartSpacing = 14.dp
+private val PagePadding = 20.dp
+private val ButtonHeight = 56.dp
+
+/** Sending photos, the pages of the frame and the photos sent so far. */
+@Composable
+fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
+    val photos by viewModel.photos.collectAsStateWithLifecycle()
+    val onDisplay by viewModel.onDisplay.collectAsStateWithLifecycle()
+    var opened by remember { mutableStateOf<Showable.OwnPhoto?>(null) }
+    val picker = rememberLauncherForActivityResult(PickMultipleVisualMedia(MAX_PICKED)) { chosen ->
+        if (chosen.isNotEmpty()) {
+            onPicked(chosen)
+        }
+    }
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(CellSize),
+        contentPadding = PaddingValues(PagePadding),
+        horizontalArrangement = Arrangement.spacedBy(CellSpacing),
+        verticalArrangement = Arrangement.spacedBy(CellSpacing),
+    ) {
+        wide {
+            Column(verticalArrangement = Arrangement.spacedBy(PartSpacing)) {
+                FrameHero(onDisplay, viewModel::thumb)
+                Button(
+                    onClick = { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = ButtonHeight),
+                ) { Text(stringResource(R.string.send_choose), style = MaterialTheme.typography.titleMedium) }
+                SendingLine(viewModel)
+            }
+        }
+        wide {
+            Column {
+                GroupTitle(stringResource(R.string.pages_title))
+                PageButtons { viewModel.show(Showable.Page(it)) }
+                GroupTitle(stringResource(R.string.own_title))
+            }
+        }
+        if (photos?.isEmpty() == true) {
+            wide { Text(stringResource(R.string.own_none), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+        items(photos.orEmpty(), key = { it }) { name ->
+            val wish = Showable.OwnPhoto(name)
+            RemotePicture(
+                key = name,
+                description = stringResource(R.string.own_photo),
+                modifier = Modifier.aspectRatio(1f).clickable { opened = wish },
+            ) { viewModel.thumb(wish) }
+        }
+    }
+    opened?.let { wish -> OwnPhotoSheet(wish, viewModel) { opened = null } }
+}
+
+private fun LazyGridScope.wide(content: @Composable () -> Unit) =
+    item(span = { GridItemSpan(maxLineSpan) }) { content() }
+
+@Composable
+private fun SendingLine(viewModel: FrameViewModel) {
+    val waiting by viewModel.waiting.collectAsStateWithLifecycle(initialValue = 0)
+    val problem by viewModel.sendProblem.collectAsStateWithLifecycle()
+    if (waiting == 0) {
+        return
+    }
+    val text = when (problem) {
+        null -> pluralStringResource(R.plurals.send_waiting, waiting, waiting)
+        SendProblem.CLOUD_FULL -> stringResource(R.string.send_cloud_full)
+        SendProblem.REFUSED -> stringResource(R.string.send_refused)
+    }
+    Text(text, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+}
+
+@Composable
+private fun PageButtons(onShow: (Interlude) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(CellSpacing * 2)) {
+        Interlude.entries.forEach { kind ->
+            FilledTonalButton(
+                onClick = { onShow(kind) },
+                modifier = Modifier.weight(1f),
+                shape = MaterialTheme.shapes.medium,
+                contentPadding = PaddingValues(vertical = PartSpacing, horizontal = CellSpacing),
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(painterResource(kind.iconId()), null)
+                    Text(stringResource(kind.titleId()), maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OwnPhotoSheet(wish: Showable.OwnPhoto, viewModel: FrameViewModel, onClose: () -> Unit) {
+    PhotoSheet(
+        wish = wish,
+        lines = emptyList(),
+        load = viewModel::thumb,
+        onShow = {
+            onClose()
+            viewModel.show(wish)
+        },
+        onClose = onClose,
+    ) {
+        TextButton(
+            onClick = {
+                onClose()
+                viewModel.onDelete(wish.name)
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(stringResource(R.string.photo_delete)) }
+    }
+}

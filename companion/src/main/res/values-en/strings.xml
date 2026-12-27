@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Producer: thorsten.schnebeck@gmx.net
+  Generator: Claude Opus 5.6
+-->
+<resources>
+    <!-- App -->
+    <string name="app_name">Frame Companion</string>
+    <string name="share_target">To the photo frame</string>
+    <string name="share_invitation">Accept invitation</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Pairing -->
+    <string name="pairing_title">Connect to a photo frame</string>
+    <string name="pairing_scan">Open an invitation on the frame under Settings, Participants, and scan the QR code here.</string>
+    <string name="pairing_text">Or paste the invitation from a message</string>
+    <string name="pairing_connect">Connect</string>
+    <string name="pairing_no_invitation">This does not contain an invitation to a photo frame.</string>
+    <string name="pairing_invalid">This invitation is not valid. Ask for another one.</string>
+    <string name="pairing_unreachable">The Nextcloud of the frame cannot be reached. Check the internet connection.</string>
+    <string name="pairing_certificate">The certificate of the Nextcloud is not accepted. Check the date and time of the device as well.</string>
+    <string name="pairing_server">The Nextcloud answers with an error. Try again later.</string>
+    <string name="setup_camera_needed">The app needs the camera to scan the QR code.</string>
+    <string name="setup_camera_unusable">This device has no usable camera. Paste the invitation as text.</string>
+
+    <!-- Frame -->
+    <string name="menu_open">Switch or connect a frame</string>
+    <string name="menu_pair">Connect another frame</string>
+    <string name="menu_remove">Remove this frame</string>
+    <string name="remove_question">Remove %1$s?</string>
+    <string name="remove_hint">Your photos stay on the frame. Coming back takes an invitation.</string>
+    <string name="remove_action">Remove frame</string>
+    <string name="locked_title">No access</string>
+    <string name="locked_hint">This frame does not admit this device. If that is a mistake, ask for an invitation.</string>
+    <string name="frame_unreachable">No connection to the Nextcloud of the frame.</string>
+    <string name="silence_night">The frame rests until %1$s. What you send now runs in the slideshow after that.</string>
+    <string name="silence_unreported">The Nextcloud of the frame lacks the app “Client Push”. Photos therefore take up to %1$d minutes, and nothing can be shown at once.</string>
+    <string name="control_night">The frame rests until %1$s. The display stays off.</string>
+    <string name="control_night_sent">Your photo has arrived. The frame rests until %1$s, after that it runs in the slideshow.</string>
+    <string name="control_night_change">The frame rests until %1$s. After that it applies the change.</string>
+    <string name="control_unreported">This only works if the app “Client Push” runs on the Nextcloud of the frame.</string>
+    <string name="control_unreported_sent">Your photo is on the frame within %1$d minutes at the latest.</string>
+    <string name="control_unreported_change">The frame applies the change within %1$d minutes at the latest.</string>
+    <string name="tab_own">Send</string>
+    <string name="tab_pool">All photos</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_settings">Frame</string>
+    <string name="hero_empty">Here you see what you have put on the frame.</string>
+    <string name="hero_photo">Photo on the frame</string>
+    <string name="pages_title">Show on the frame</string>
+    <string name="page_overview">Overview</string>
+    <string name="page_weather">Weather</string>
+    <string name="page_quote">Quote</string>
+    <string name="own_title">Sent by you</string>
+    <string name="own_none">No photos yet</string>
+    <string name="own_photo">Sent photo</string>
+    <string name="photo_show_now">Show on the frame now</string>
+    <string name="photo_delete">Delete from the frame</string>
+
+    <!-- Sending -->
+    <string name="send_choose">Choose photos</string>
+    <plurals name="send_title">
+        <item quantity="one">Send %1$d photo</item>
+        <item quantity="other">Send %1$d photos</item>
+    </plurals>
+    <string name="send_frame">Frame</string>
+    <string name="send_caption">Caption</string>
+    <string name="send_caption_hint">Appears below the photo on the frame. If empty, an existing text stays.</string>
+    <string name="send_show_at_once">Show at once</string>
+    <string name="send_show_at_once_hint">Otherwise it appears in the course of the slideshow.</string>
+    <string name="send_action">Send</string>
+    <string name="send_preparing">Preparing photo %1$d of %2$d</string>
+    <plurals name="send_waiting">
+        <item quantity="one">%1$d photo is on its way. Without internet it waits.</item>
+        <item quantity="other">%1$d photos are on their way. Without internet they wait.</item>
+    </plurals>
+    <string name="send_cloud_full">The Nextcloud of the frame has no space left. The photos are waiting.</string>
+    <string name="send_refused">The Nextcloud of the frame does not accept photos. The photos are waiting.</string>
+    <plurals name="send_unreadable">
+        <item quantity="one">%1$d photo cannot be read and was left out.</item>
+        <item quantity="other">%1$d photos cannot be read and were left out.</item>
+    </plurals>
+
+    <!-- Answers of the frame -->
+    <string name="control_waiting">Asking the frame.</string>
+    <string name="control_shown">The frame is showing it.</string>
+    <string name="control_changed">The frame has applied the change.</string>
+    <string name="control_hidden">Left out of the slideshow. You can undo this under “Hidden”.</string>
+    <string name="control_shown_again">Back in the slideshow.</string>
+    <string name="control_deleted">Deleted. As long as the trash bin of the Nextcloud keeps what was deleted, you can bring it back under “Deleted”.</string>
+    <string name="control_restored">Brought back and soon in the slideshow again.</string>
+    <string name="control_not_in_bin">The trash bin of the Nextcloud holds nothing of it any more.</string>
+    <string name="control_folder_added">The frame is fetching the photos from the folder.</string>
+    <string name="control_folder_removed">The folder is not part of the slideshow. It stays unchanged in the Nextcloud.</string>
+    <string name="control_invited">The invitation is ready.</string>
+    <string name="control_no_answer">The frame does not answer. Is it switched on and connected to the Wi-Fi?</string>
+    <string name="control_later">The frame does not answer. The change takes effect as soon as it is back.</string>
+    <string name="control_asleep">The frame rests for the night. The display stays off.</string>
+    <string name="control_busy">Somebody is using the settings of the frame right now.</string>
+    <string name="control_not_found">The frame has nothing to show for this.</string>
+    <string name="control_not_allowed">The frame does not allow this.</string>
+    <string name="control_failed">The frame could not do this.</string>
+    <string name="control_refused">The Nextcloud of the frame refuses this.</string>
+    <string name="control_no_network">No connection. Check the internet.</string>
+
+    <!-- All photos -->
+    <string name="pool_none">There are no photos here.</string>
+    <string name="pool_photo">Photo of the frame</string>
+    <string name="photo_is_favorite">Favourite</string>
+    <string name="photo_favorite_on">Add to favourites</string>
+    <string name="photo_favorite_off">Remove from favourites</string>
+    <string name="photo_hide">Leave out of the slideshow</string>
+    <string name="photo_show_again">Show in the slideshow again</string>
+    <string name="photo_delete_everywhere">Delete</string>
+    <string name="photo_restore">Bring back</string>
+    <string name="pool_hidden">Hidden</string>
+    <string name="pool_hidden_hint">The slideshow leaves these photos out.</string>
+    <string name="pool_hidden_none">The slideshow does not leave out any photo.</string>
+    <string name="pool_deleted">Deleted</string>
+    <string name="pool_deleted_hint">These photos of participants are in the trash bin of the Nextcloud. The Nextcloud decides when they disappear for good.</string>
+    <string name="pool_deleted_none">Photos of participants that a manager has deleted appear here.</string>
+    <string name="pool_favorites_none">No favourites yet. Tap a photo under “All”, or select several.</string>
+    <string name="pool_select">Select</string>
+    <string name="pool_select_all">All</string>
+    <string name="pool_selected">%1$d selected</string>
+    <plurals name="delete_question">
+        <item quantity="one">Delete %1$d photo?</item>
+        <item quantity="other">Delete %1$d photos?</item>
+    </plurals>
+    <string name="delete_hint">What is deleted disappears from the frame and from the Nextcloud. As long as it is in the trash bin there, you can bring it back under “Deleted”.</string>
+    <plurals name="delete_others">
+        <item quantity="one">%1$d more photo stays. It is in a folder of the Nextcloud that the frame only reads.</item>
+        <item quantity="other">%1$d more photos stay. They are in folders of the Nextcloud that the frame only reads.</item>
+    </plurals>
+
+    <!-- Folders -->
+    <string name="folders_running">These photos are running</string>
+    <string name="folders_all">All</string>
+    <string name="folders_all_hint">All folders and the photos of the participants</string>
+    <plurals name="folders_photos">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <string name="folders_from">From %1$s</string>
+    <string name="folders_favorites">Favourites</string>
+    <string name="folders_root">All files</string>
+    <string name="folders_cloud">Folders from the Nextcloud</string>
+    <string name="folders_remove">Take out</string>
+    <string name="folders_add">Add a folder</string>
+    <string name="folders_add_hint">The frame only reads the folder. It changes nothing in it.</string>
+    <string name="browser_up">One level up</string>
+    <string name="browser_loading">The frame is reading the folders …</string>
+    <string name="browser_failed">The folders cannot be read at the moment.</string>
+    <string name="browser_empty">No further folders inside.</string>
+    <string name="browser_take">Take this folder</string>
+
+    <!-- Settings and invitations -->
+    <string name="settings_back">All settings</string>
+    <string name="settings_slideshow">Slideshow</string>
+    <string name="settings_slideshow_hint">Times, transitions and pages in between</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_hint">Calendar, background and colours</string>
+    <string name="settings_overlays">Overlays</string>
+    <string name="settings_overlays_hint">Clock, weather, birthdays and captions</string>
+    <string name="settings_standby">On and off</string>
+    <string name="settings_standby_hint">Schedule, night clock and brightness</string>
+    <string name="invite_title">Invite a participant</string>
+    <string name="invite_hint">The frame creates a separate access.</string>
+    <string name="invite_name">Name, for example Anna</string>
+    <string name="invite_rights">Participants send photos and let the frame show these photos, the weather, the quote or the overview. Managers are appointed only on the frame itself.</string>
+    <string name="invite_action">Invite</string>
+    <string name="invite_steps">Let %1$s scan this code in the app “Frame Companion”, or send the invitation.</string>
+    <string name="invite_code">QR code with the invitation</string>
+    <string name="invite_warning">Whoever has the invitation gets the access. Send it only to %1$s directly.</string>
+    <string name="invite_share">Send</string>
+    <string name="invite_message">Hello %1$s, with this you can send photos to the frame “%2$s”. Open the app “Frame Companion” and paste this message there:\n\n%3$s</string>
+</resources>

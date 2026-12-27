@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Producer: thorsten.schnebeck@gmx.net
+  Generator: Claude Opus 5.6
+-->
+<resources>
+    <!-- App -->
+    <string name="app_name">Rahmen-Begleiter</string>
+    <string name="share_target">Auf den Fotorahmen</string>
+    <string name="share_invitation">Einladung annehmen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Pairing -->
+    <string name="pairing_title">Mit einem Fotorahmen verbinden</string>
+    <string name="pairing_scan">Auf dem Rahmen unter Einstellungen, Teilnehmer eine Einladung öffnen und hier den QR-Code scannen.</string>
+    <string name="pairing_text">Oder die Einladung aus einer Nachricht einfügen</string>
+    <string name="pairing_connect">Verbinden</string>
+    <string name="pairing_no_invitation">Darin ist keine Einladung für einen Fotorahmen enthalten.</string>
+    <string name="pairing_invalid">Diese Einladung gilt nicht. Lass dir eine andere geben.</string>
+    <string name="pairing_unreachable">Die Nextcloud des Rahmens ist nicht erreichbar. Prüfe die Internetverbindung.</string>
+    <string name="pairing_certificate">Das Zertifikat der Nextcloud wird nicht anerkannt. Prüfe auch Datum und Uhrzeit des Geräts.</string>
+    <string name="pairing_server">Die Nextcloud antwortet mit einem Fehler. Versuche es später noch einmal.</string>
+    <string name="setup_camera_needed">Zum Scannen des QR-Codes braucht die App die Kamera.</string>
+    <string name="setup_camera_unusable">Dieses Gerät hat keine nutzbare Kamera. Füge die Einladung als Text ein.</string>
+
+    <!-- Frame -->
+    <string name="menu_open">Rahmen wechseln oder verbinden</string>
+    <string name="menu_pair">Weiteren Rahmen verbinden</string>
+    <string name="menu_remove">Diesen Rahmen entfernen</string>
+    <string name="remove_question">%1$s entfernen?</string>
+    <string name="remove_hint">Deine Fotos bleiben auf dem Rahmen. Für eine Rückkehr brauchst du eine Einladung.</string>
+    <string name="remove_action">Rahmen entfernen</string>
+    <string name="locked_title">Kein Zugang</string>
+    <string name="locked_hint">Dieser Rahmen lässt dieses Gerät nicht zu. Wenn das ein Versehen ist, bitte um eine Einladung.</string>
+    <string name="frame_unreachable">Keine Verbindung zur Nextcloud des Rahmens.</string>
+    <string name="silence_night">Der Rahmen ruht bis %1$s Uhr. Was du jetzt schickst, läuft danach in der Diashow.</string>
+    <string name="silence_unreported">Auf der Nextcloud des Rahmens fehlt die App „Client Push“. Fotos brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
+    <string name="control_night">Der Rahmen ruht bis %1$s Uhr. Der Bildschirm bleibt aus.</string>
+    <string name="control_night_sent">Dein Foto ist da. Der Rahmen ruht bis %1$s Uhr, danach läuft es in der Diashow.</string>
+    <string name="control_night_change">Der Rahmen ruht bis %1$s Uhr. Danach übernimmt er die Änderung.</string>
+    <string name="control_unreported">Das geht nur, wenn auf der Nextcloud des Rahmens die App „Client Push“ läuft.</string>
+    <string name="control_unreported_sent">Dein Foto ist spätestens in %1$d Minuten auf dem Rahmen.</string>
+    <string name="control_unreported_change">Der Rahmen übernimmt die Änderung spätestens in %1$d Minuten.</string>
+    <string name="tab_own">Senden</string>
+    <string name="tab_pool">Alle Fotos</string>
+    <string name="tab_folders">Ordner</string>
+    <string name="tab_settings">Rahmen</string>
+    <string name="hero_empty">Hier siehst du, was du auf den Rahmen gebracht hast.</string>
+    <string name="hero_photo">Foto auf dem Rahmen</string>
+    <string name="pages_title">Auf dem Rahmen zeigen</string>
+    <string name="page_overview">Überblick</string>
+    <string name="page_weather">Wetter</string>
+    <string name="page_quote">Spruch</string>
+    <string name="own_title">Von dir geschickt</string>
+    <string name="own_none">Noch keine Fotos</string>
+    <string name="own_photo">Geschicktes Foto</string>
+    <string name="photo_show_now">Jetzt auf dem Rahmen zeigen</string>
+    <string name="photo_delete">Vom Rahmen löschen</string>
+
+    <!-- Sending -->
+    <string name="send_choose">Fotos aussuchen</string>
+    <plurals name="send_title">
+        <item quantity="one">%1$d Foto senden</item>
+        <item quantity="other">%1$d Fotos senden</item>
+    </plurals>
+    <string name="send_frame">Rahmen</string>
+    <string name="send_caption">Bildtext</string>
+    <string name="send_caption_hint">Steht auf dem Rahmen unter dem Foto. Ohne Eingabe bleibt ein vorhandener Text.</string>
+    <string name="send_show_at_once">Gleich zeigen</string>
+    <string name="send_show_at_once_hint">Sonst erscheint es im Lauf der Diashow.</string>
+    <string name="send_action">Senden</string>
+    <string name="send_preparing">Foto %1$d von %2$d wird vorbereitet</string>
+    <plurals name="send_waiting">
+        <item quantity="one">%1$d Foto ist unterwegs. Ohne Internet wartet es.</item>
+        <item quantity="other">%1$d Fotos sind unterwegs. Ohne Internet warten sie.</item>
+    </plurals>
+    <string name="send_cloud_full">Die Nextcloud des Rahmens hat keinen Speicherplatz mehr. Die Fotos warten.</string>
+    <string name="send_refused">Die Nextcloud des Rahmens nimmt keine Fotos an. Die Fotos warten.</string>
+    <plurals name="send_unreadable">
+        <item quantity="one">%1$d Foto lässt sich nicht lesen und wurde ausgelassen.</item>
+        <item quantity="other">%1$d Fotos lassen sich nicht lesen und wurden ausgelassen.</item>
+    </plurals>
+
+    <!-- Answers of the frame -->
+    <string name="control_waiting">Der Rahmen wird gefragt.</string>
+    <string name="control_shown">Der Rahmen zeigt es.</string>
+    <string name="control_changed">Der Rahmen hat die Änderung übernommen.</string>
+    <string name="control_hidden">In der Diashow ausgelassen. Unter „Ausgeblendet“ lässt sich das rückgängig machen.</string>
+    <string name="control_shown_again">Wieder in der Diashow.</string>
+    <string name="control_deleted">Gelöscht. Solange der Papierkorb der Nextcloud das Gelöschte aufhebt, lässt es sich unter „Gelöscht“ zurückholen.</string>
+    <string name="control_restored">Zurückgeholt und gleich wieder in der Diashow.</string>
+    <string name="control_not_in_bin">Im Papierkorb der Nextcloud liegt nichts mehr davon.</string>
+    <string name="control_folder_added">Der Rahmen holt die Fotos aus dem Ordner.</string>
+    <string name="control_folder_removed">Der Ordner gehört nicht zur Diashow. In der Nextcloud bleibt er unverändert.</string>
+    <string name="control_invited">Die Einladung ist fertig.</string>
+    <string name="control_no_answer">Der Rahmen antwortet nicht. Ist er eingeschaltet und mit dem WLAN verbunden?</string>
+    <string name="control_later">Der Rahmen antwortet nicht. Die Änderung gilt, sobald er wieder da ist.</string>
+    <string name="control_asleep">Der Rahmen ruht für die Nacht. Der Bildschirm bleibt aus.</string>
+    <string name="control_busy">Am Rahmen ist gerade jemand in den Einstellungen.</string>
+    <string name="control_not_found">Der Rahmen hat dazu nichts zu zeigen.</string>
+    <string name="control_not_allowed">Das erlaubt der Rahmen nicht.</string>
+    <string name="control_failed">Der Rahmen konnte das nicht ausführen.</string>
+    <string name="control_refused">Die Nextcloud des Rahmens lehnt das ab.</string>
+    <string name="control_no_network">Keine Verbindung. Prüfe das Internet.</string>
+
+    <!-- All photos -->
+    <string name="pool_none">Hier sind keine Fotos.</string>
+    <string name="pool_photo">Foto des Rahmens</string>
+    <string name="photo_is_favorite">Favorit</string>
+    <string name="photo_favorite_on">Zu den Favoriten</string>
+    <string name="photo_favorite_off">Aus den Favoriten nehmen</string>
+    <string name="photo_hide">In der Diashow auslassen</string>
+    <string name="photo_show_again">Wieder in der Diashow zeigen</string>
+    <string name="photo_delete_everywhere">Löschen</string>
+    <string name="photo_restore">Zurückholen</string>
+    <string name="pool_hidden">Ausgeblendet</string>
+    <string name="pool_hidden_hint">Diese Fotos lässt die Diashow aus.</string>
+    <string name="pool_hidden_none">Die Diashow lässt kein Foto aus.</string>
+    <string name="pool_deleted">Gelöscht</string>
+    <string name="pool_deleted_hint">Diese Fotos von Teilnehmern liegen im Papierkorb der Nextcloud. Wann sie endgültig verschwinden, bestimmt die Nextcloud.</string>
+    <string name="pool_deleted_none">Hier erscheinen Fotos von Teilnehmern, die ein Verwalter gelöscht hat.</string>
+    <string name="pool_favorites_none">Noch keine Favoriten. Tippe unter „Alle“ auf ein Foto, oder wähle mehrere aus.</string>
+    <string name="pool_select">Auswählen</string>
+    <string name="pool_select_all">Alle</string>
+    <string name="pool_selected">%1$d ausgewählt</string>
+    <plurals name="delete_question">
+        <item quantity="one">%1$d Foto löschen?</item>
+        <item quantity="other">%1$d Fotos löschen?</item>
+    </plurals>
+    <string name="delete_hint">Was gelöscht ist, verschwindet vom Rahmen und aus der Nextcloud. Solange es dort im Papierkorb liegt, lässt es sich unter „Gelöscht“ zurückholen.</string>
+    <plurals name="delete_others">
+        <item quantity="one">%1$d weiteres Foto bleibt. Es liegt in einem Ordner der Nextcloud, den der Rahmen nur liest.</item>
+        <item quantity="other">%1$d weitere Fotos bleiben. Sie liegen in Ordnern der Nextcloud, die der Rahmen nur liest.</item>
+    </plurals>
+
+    <!-- Folders -->
+    <string name="folders_running">Diese Fotos laufen</string>
+    <string name="folders_all">Alle</string>
+    <string name="folders_all_hint">Alle Ordner und die Fotos der Teilnehmer</string>
+    <plurals name="folders_photos">
+        <item quantity="one">%1$d Foto</item>
+        <item quantity="other">%1$d Fotos</item>
+    </plurals>
+    <string name="folders_from">Von %1$s</string>
+    <string name="folders_favorites">Favoriten</string>
+    <string name="folders_root">Alle Dateien</string>
+    <string name="folders_cloud">Ordner aus der Nextcloud</string>
+    <string name="folders_remove">Herausnehmen</string>
+    <string name="folders_add">Ordner hinzunehmen</string>
+    <string name="folders_add_hint">Der Rahmen liest den Ordner nur. Er ändert darin nichts.</string>
+    <string name="browser_up">Eine Ebene höher</string>
+    <string name="browser_loading">Der Rahmen liest die Ordner …</string>
+    <string name="browser_failed">Die Ordner lassen sich gerade nicht abrufen.</string>
+    <string name="browser_empty">Keine weiteren Ordner darin.</string>
+    <string name="browser_take">Diesen Ordner nehmen</string>
+
+    <!-- Settings and invitations -->
+    <string name="settings_back">Alle Einstellungen</string>
+    <string name="settings_slideshow">Diashow</string>
+    <string name="settings_slideshow_hint">Zeiten, Übergänge und Zwischenseiten</string>
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_appearance_hint">Kalender, Hintergrund und Farben</string>
+    <string name="settings_overlays">Einblendungen</string>
+    <string name="settings_overlays_hint">Uhr, Wetter, Geburtstage und Bildtexte</string>
+    <string name="settings_standby">Ein und Aus</string>
+    <string name="settings_standby_hint">Zeitplan, Nachtuhr und Helligkeit</string>
+    <string name="invite_title">Teilnehmer einladen</string>
+    <string name="invite_hint">Der Rahmen legt einen eigenen Zugang an.</string>
+    <string name="invite_name">Name, zum Beispiel Anna</string>
+    <string name="invite_rights">Teilnehmer schicken Fotos und lassen den Rahmen eigene Fotos, Wetter, Spruch oder Überblick zeigen. Verwalter ernennt nur der Rahmen selbst.</string>
+    <string name="invite_action">Einladen</string>
+    <string name="invite_steps">Lass %1$s diesen Code in der App „Rahmen-Begleiter“ scannen, oder verschicke die Einladung.</string>
+    <string name="invite_code">QR-Code mit der Einladung</string>
+    <string name="invite_warning">Wer die Einladung hat, erhält den Zugang. Schicke sie nur direkt an %1$s.</string>
+    <string name="invite_share">Verschicken</string>
+    <string name="invite_message">Hallo %1$s, hiermit kannst du Fotos auf den Rahmen „%2$s“ schicken. Öffne die App „Rahmen-Begleiter“ und füge dort diese Nachricht ein:\n\n%3$s</string>
+</resources>
