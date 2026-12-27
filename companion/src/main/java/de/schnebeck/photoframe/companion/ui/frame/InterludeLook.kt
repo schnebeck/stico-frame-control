@@ -15,6 +15,7 @@ import de.schnebeck.photoframe.domain.model.Interlude
 fun Interlude.titleId(): Int = when (this) {
     Interlude.OVERVIEW -> R.string.page_overview
     Interlude.WEATHER -> R.string.page_weather
+    Interlude.NEWS -> CoreR.string.news_title
     Interlude.QUOTE -> R.string.page_quote
 }
 
@@ -22,5 +23,6 @@ fun Interlude.titleId(): Int = when (this) {
 fun Interlude.iconId(): Int = when (this) {
     Interlude.OVERVIEW -> CoreR.drawable.ic_calendar
     Interlude.WEATHER -> CoreR.drawable.ic_weather_partly_cloudy
+    Interlude.NEWS -> CoreR.drawable.ic_news
     Interlude.QUOTE -> CoreR.drawable.ic_quote
 }

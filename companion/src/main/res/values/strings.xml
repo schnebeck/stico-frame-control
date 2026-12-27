@@ -37,11 +37,13 @@
     <string name="locked_title">Kein Zugang</string>
     <string name="locked_hint">Dieser Rahmen lässt dieses Gerät nicht zu. Wenn das ein Versehen ist, bitte um eine Einladung.</string>
     <string name="frame_unreachable">Keine Verbindung zur Nextcloud des Rahmens.</string>
-    <string name="silence_night">Der Rahmen ruht bis %1$s Uhr. Was du jetzt schickst, läuft danach in der Diashow.</string>
-    <string name="silence_unreported">Auf der Nextcloud des Rahmens fehlt die App „Client Push“. Fotos brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
+    <string name="silence_night">Der Rahmen ruht bis %1$s Uhr. Fotos und Notizen von dir erscheinen danach.</string>
+    <string name="silence_unreported">Auf der Nextcloud des Rahmens fehlt die App „Client Push“. Fotos und Notizen brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
     <string name="control_night">Der Rahmen ruht bis %1$s Uhr. Der Bildschirm bleibt aus.</string>
     <string name="control_night_sent">Dein Foto ist da. Der Rahmen ruht bis %1$s Uhr, danach läuft es in der Diashow.</string>
     <string name="control_night_change">Der Rahmen ruht bis %1$s Uhr. Danach übernimmt er die Änderung.</string>
+    <string name="control_night_note">Der Rahmen ruht bis %1$s Uhr. Danach zeigt er deine Notiz.</string>
+    <string name="control_unreported_note">Deine Notiz ist spätestens in %1$d Minuten auf dem Rahmen.</string>
     <string name="control_unreported">Das geht nur, wenn auf der Nextcloud des Rahmens die App „Client Push“ läuft.</string>
     <string name="control_unreported_sent">Dein Foto ist spätestens in %1$d Minuten auf dem Rahmen.</string>
     <string name="control_unreported_change">Der Rahmen übernimmt die Änderung spätestens in %1$d Minuten.</string>
@@ -60,6 +62,19 @@
     <string name="own_photo">Geschicktes Foto</string>
     <string name="photo_show_now">Jetzt auf dem Rahmen zeigen</string>
     <string name="photo_delete">Vom Rahmen löschen</string>
+
+    <!-- Notes -->
+    <string name="note_write">Notiz schreiben</string>
+    <string name="note_hint">Die Notiz bleibt auf dem Rahmen stehen, bis sie dort jemand mit einem Tippen bestätigt.</string>
+    <string name="note_length">%1$d von %2$d Zeichen</string>
+    <string name="note_not_sent">Die Notiz ist nicht angekommen. Prüfe das Internet und sende sie noch einmal.</string>
+    <string name="notes_title">Deine Notizen</string>
+    <string name="notes_show_all">Alle %1$d Notizen zeigen</string>
+    <string name="notes_show_less">Weniger zeigen</string>
+    <string name="note_on_its_way">Unterwegs zum Rahmen</string>
+    <string name="note_arrived">Auf dem Rahmen seit %1$s, noch nicht gelesen</string>
+    <string name="note_read">Gelesen: %1$s</string>
+    <string name="note_today">heute, %1$s</string>
 
     <!-- Sending -->
     <string name="send_choose">Fotos aussuchen</string>
@@ -88,6 +103,9 @@
     <!-- Answers of the frame -->
     <string name="control_waiting">Der Rahmen wird gefragt.</string>
     <string name="control_shown">Der Rahmen zeigt es.</string>
+    <string name="control_note">Die Notiz ist auf dem Rahmen.</string>
+    <string name="control_note_later">Der Rahmen antwortet nicht. Die Notiz erscheint, sobald er wieder da ist.</string>
+    <string name="control_note_full">Auf dem Rahmen warten schon zehn ungelesene Notizen von dir. Die nächste geht, sobald dort jemand welche bestätigt hat.</string>
     <string name="control_changed">Der Rahmen hat die Änderung übernommen.</string>
     <string name="control_hidden">In der Diashow ausgelassen. Unter „Ausgeblendet“ lässt sich das rückgängig machen.</string>
     <string name="control_shown_again">Wieder in der Diashow.</string>
@@ -171,11 +189,11 @@
     <string name="invite_title">Teilnehmer einladen</string>
     <string name="invite_hint">Der Rahmen legt einen eigenen Zugang an.</string>
     <string name="invite_name">Name, zum Beispiel Anna</string>
-    <string name="invite_rights">Teilnehmer schicken Fotos und lassen den Rahmen eigene Fotos, Wetter, Spruch oder Überblick zeigen. Verwalter ernennt nur der Rahmen selbst.</string>
+    <string name="invite_rights">Teilnehmer schicken Fotos und Notizen und lassen den Rahmen eigene Fotos, Wetter, Nachrichten, Spruch oder Überblick zeigen. Verwalter ernennt nur der Rahmen selbst.</string>
     <string name="invite_action">Einladen</string>
     <string name="invite_steps">Lass %1$s diesen Code in der App „Rahmen-Begleiter“ scannen, oder verschicke die Einladung.</string>
     <string name="invite_code">QR-Code mit der Einladung</string>
     <string name="invite_warning">Wer die Einladung hat, erhält den Zugang. Schicke sie nur direkt an %1$s.</string>
     <string name="invite_share">Verschicken</string>
-    <string name="invite_message">Hallo %1$s, hiermit kannst du Fotos auf den Rahmen „%2$s“ schicken. Öffne die App „Rahmen-Begleiter“ und füge dort diese Nachricht ein:\n\n%3$s</string>
+    <string name="invite_message">Hallo %1$s, hiermit kannst du Fotos und Notizen auf den Rahmen „%2$s“ schicken. Öffne die App „Rahmen-Begleiter“ und füge dort diese Nachricht ein:\n\n%3$s</string>
 </resources>

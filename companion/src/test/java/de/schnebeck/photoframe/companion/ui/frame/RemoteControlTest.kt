@@ -101,6 +101,9 @@ class RemoteControlTest {
         control.follow("name", FrameCommand.ShowOwnPhoto("a"), R.string.control_shown)
         val sent = ControlStatus.Finished(Message(R.string.control_night_sent, listOf(end)), isProblem = false)
         assertEquals(sent, control.status.value)
+        control.follow("name", FrameCommand.LeaveNote("a", "Text"), R.string.control_note)
+        val note = ControlStatus.Finished(Message(R.string.control_night_note, listOf(end)), isProblem = false)
+        assertEquals(note, control.status.value)
         assertEquals(listOf<FrameCommand>(change), posted)
     }
 

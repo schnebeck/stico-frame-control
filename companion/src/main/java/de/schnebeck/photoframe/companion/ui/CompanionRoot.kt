@@ -85,4 +85,5 @@ private suspend fun CompanionApp.forget(frame: PairedFrame) {
     frames.remove(frame.id)
     outbox.clear(frame.id)
     thumbs.clear(frame.id)
+    pendingNotes.clear(frame.id)
 }

@@ -54,6 +54,7 @@ fun Silence.notice(): Message = when (this) {
 fun Silence.effectOn(command: FrameCommand, isJustSent: Boolean): Message = when (this) {
     is Silence.Night -> {
         val text = when {
+            command is FrameCommand.LeaveNote -> R.string.control_night_note
             isJustSent -> R.string.control_night_sent
             command.validity == null -> R.string.control_night_change
             else -> R.string.control_night
@@ -61,6 +62,7 @@ fun Silence.effectOn(command: FrameCommand, isJustSent: Boolean): Message = when
         Message(text, listOf(until))
     }
     is Silence.Unreported -> when {
+        command is FrameCommand.LeaveNote -> Message(R.string.control_unreported_note, listOf(minutes))
         isJustSent -> Message(R.string.control_unreported_sent, listOf(minutes))
         command.validity == null -> Message(R.string.control_unreported_change, listOf(minutes))
         else -> Message(R.string.control_unreported)

@@ -70,11 +70,36 @@ class RemoteControl(
             }
         }
 
-    /** Like [run] for a photo that is on its way to the frame together with its [command], posted as [name]. */
-    suspend fun follow(name: String, command: FrameCommand, @StringRes done: Int?): Reply? =
-        report(command, done, isJustSent = true) {
-            if (silence() == null) channel.follow(name, command) else null
+    /**
+     * Leaves [command] in the cloud and returns its name there, for [follow]. Null if it does not
+     * get there; the status then shows the reason.
+     */
+    suspend fun post(command: FrameCommand): String? {
+        val number = counter.incrementAndGet()
+        mutableStatus.value = ControlStatus.Waiting
+        return try {
+            channel.post(command)
+        } catch (e: CancellationException) {
+            release(number)
+            throw e
+        } catch (e: IOException) {
+            finish(number, problemOf(e), isProblem = true)
+            null
         }
+    }
+
+    /**
+     * Like [run] for a photo or a note that has just been sent with its [command], posted as [name].
+     * Every answer of the frame also goes to [onReply].
+     */
+    suspend fun follow(
+        name: String,
+        command: FrameCommand,
+        @StringRes done: Int?,
+        onReply: suspend (Reply) -> Unit = {},
+    ): Reply? = report(command, done, isJustSent = true) {
+        if (silence() == null) channel.follow(name, command)?.also { onReply(it) } else null
+    }
 
     private suspend fun report(
         command: FrameCommand,
@@ -91,8 +116,7 @@ class RemoteControl(
             release(number)
             throw e
         } catch (e: IOException) {
-            val text = if (e is HttpStatusException) R.string.control_refused else R.string.control_no_network
-            finish(number, Message(text), isProblem = true)
+            finish(number, problemOf(e), isProblem = true)
             return null
         }
         if (reply == null && reason != null) {
@@ -113,6 +137,9 @@ class RemoteControl(
         }
         return reply.takeIf { isDone }
     }
+
+    private fun problemOf(e: IOException): Message =
+        Message(if (e is HttpStatusException) R.string.control_refused else R.string.control_no_network)
 
     /** Ends the waiting without a text, also for somebody who closes a dialog before the answer. */
     private fun release(number: Int) {
@@ -136,12 +163,17 @@ class RemoteControl(
 
     @StringRes
     private fun textFor(outcome: Outcome?, command: FrameCommand): Int = when (outcome) {
-        null -> if (command.validity == null) R.string.control_later else R.string.control_no_answer
+        null -> when {
+            command is FrameCommand.LeaveNote -> R.string.control_note_later
+            command.validity == null -> R.string.control_later
+            else -> R.string.control_no_answer
+        }
         Outcome.ASLEEP -> R.string.control_asleep
         Outcome.BUSY -> R.string.control_busy
         Outcome.NOT_FOUND ->
             if (command is FrameCommand.RestorePhotos) R.string.control_not_in_bin else R.string.control_not_found
         Outcome.NOT_ALLOWED -> R.string.control_not_allowed
+        Outcome.FULL -> R.string.control_note_full
         Outcome.EXPIRED -> R.string.control_no_answer
         Outcome.FAILED, Outcome.DONE -> R.string.control_failed
     }

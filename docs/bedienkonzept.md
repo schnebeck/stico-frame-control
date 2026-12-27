@@ -3,10 +3,14 @@
 Die App auf dem Handy richtet sich an Angehörige. Für sie gelten die üblichen Größen des Geräts.
 
 - Die Startseite zeigt einen messingfarbenen Rahmen mit dem, was dieses Handy zuletzt auf das Display
-  gebracht hat. Darunter steht die häufigste Handlung: *Fotos aussuchen*.
+  gebracht hat. Darunter steht die häufigste Handlung: *Fotos aussuchen*, danach *Notiz schreiben*.
 - Teilnehmer sehen nur diese eine Seite. Alle Fotos, Ordner und Einstellungen gibt es nur für Verwalter.
 - Was sich nicht sofort zeigen lässt, sagt eine Zeile oben auf der Seite, bevor jemand es versucht: Der
   Rahmen ruht, oder der Nextcloud fehlt Client Push.
+- Bei jeder Notiz steht, ob sie unterwegs ist, auf dem Rahmen steht oder gelesen wurde, mit Uhrzeit. Auf
+  „Gelesen“ kann man sich verlassen: Es bedeutet einen Tipp am Rahmen, nicht nur die Ankunft.
+- Beim Schreiben zählt eine Zeile die Zeichen mit. Bei 300 nimmt das Feld nichts weiter an, damit nichts
+  unbemerkt verloren geht.
 - Aufräumen geht für viele Fotos auf einmal. Nur das Löschen fragt nach, denn alles andere lässt sich mit
   einem Tipp zurücknehmen. Gelöschtes liegt im Papierkorb der Nextcloud und kommt von dort zurück.
 - Nach jedem Auftrag nennt eine Zeile das Ergebnis: gezeigt, Rahmen ruht, Rahmen wird benutzt oder keine

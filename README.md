@@ -6,7 +6,8 @@ Server.
 
 - Android 7.0 (API 24) oder neuer
 - Fotos aussuchen oder aus der Galerie teilen, auch ohne Netz
-- eigene Fotos, Überblick, Wetter oder Spruch des Tages sofort auf dem Rahmen zeigen
+- eigene Fotos, Überblick, Wetter, Nachrichten oder Spruch des Tages sofort auf dem Rahmen zeigen
+- Notizen auf den Rahmen schicken und sehen, wann sie gelesen wurden
 - für Verwalter: Lieblingsfotos, ausgeblendete und gelöschte Fotos, Ordner und Einstellungen
 - mehrere Rahmen auf einem Handy
 - Deutsch und Englisch, je nach Sprache des Geräts
@@ -26,6 +27,20 @@ Im Rahmen-Begleiter *Fotos aussuchen* antippen oder ein Foto in der Galerie mit 
 teilen. Vor dem Senden verkleinert die App das Foto auf höchstens 2560 Pixel. Aufnahmedatum und Bildtext
 bleiben erhalten, Standort und Angaben zur Kamera nicht. Ohne Netz warten die Fotos und gehen später von
 selbst hinaus.
+
+## Notizen schreiben
+
+*Notiz schreiben* schickt einen Text mit höchstens 300 Zeichen auf den Rahmen. Dort bleibt er stehen, bis
+jemand auf den Bildschirm tippt. Unter *Deine Notizen* steht bei jeder Notiz, wie weit sie ist:
+
+| Zeile | Bedeutung |
+| --- | --- |
+| Unterwegs zum Rahmen | Der Rahmen hat die Notiz noch nicht abgeholt. |
+| Auf dem Rahmen seit …, noch nicht gelesen | Der Rahmen hat sie, bestätigt hat sie niemand. |
+| Gelesen: … | Jemand hat sie zu dieser Uhrzeit mit einem Tipp bestätigt. |
+
+Die Zeilen ändern sich, solange die App offen ist. Eine Benachrichtigung schickt sie nicht. Jede Person sieht
+nur ihre eigenen Notizen, auch Verwalter.
 
 ## Fotos verwalten
 
@@ -48,9 +63,9 @@ Rahmen nur.
 Oben auf der Seite steht, warum gerade nichts sofort erscheint:
 
 - **Der Rahmen ruht**: Nachts bleibt er dunkel. Die Zeile nennt die Uhrzeit, bis zu der er ruht. Was
-  nachts geschickt wird, läuft am Morgen in der Diashow.
-- **Client Push fehlt**: Der Nextcloud fehlt die App, die den Rahmen benachrichtigt. Fotos kommen dann
-  erst mit dem nächsten Abgleich an, und sofort zeigen geht nicht.
+  nachts geschickt wird, läuft am Morgen in der Diashow, und Notizen stehen dann auf dem Bildschirm.
+- **Client Push fehlt**: Der Nextcloud fehlt die App, die den Rahmen benachrichtigt. Fotos und Notizen kommen
+  dann erst mit dem nächsten Abgleich an, und sofort zeigen geht nicht.
 
 ## Daten auf dem Handy
 
@@ -87,10 +102,10 @@ eigener Schlüssel in `companion/build.gradle.kts`.
 
 | Paket | Inhalt |
 | --- | --- |
-| `data` | Verbindung zum Rahmen, Einladungen, wartende Fotos, Vorschaubilder |
+| `data` | Verbindung zum Rahmen, Einladungen, wartende Fotos und Notizen, Vorschaubilder |
 | `ui/pairing` | Einladung scannen |
 | `ui/send` | Fotos schicken |
-| `ui/frame` | Startseite, eigene Fotos, Seiten zeigen |
+| `ui/frame` | Startseite, eigene Fotos, Notizen, Seiten zeigen |
 | `ui/manage` | Fotos, Ordner, Einstellungen und Einladungen für Verwalter |
 
 Die Gründe für die Gestaltung stehen im [Bedienkonzept](docs/bedienkonzept.md).

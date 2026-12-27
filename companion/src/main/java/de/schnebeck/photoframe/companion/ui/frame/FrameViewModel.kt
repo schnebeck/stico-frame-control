@@ -67,6 +67,7 @@ class FrameViewModel(private val app: CompanionApp, private val frame: PairedFra
     val control = RemoteControl(viewModelScope, channel) { mutableState.value?.silence(Instant.now()) }
     val manager = FrameManager(viewModelScope, channel, control)
     val pool = PhotoPool(viewModelScope, channel, control)
+    val notes = NoteBoard(viewModelScope, frame.id, app.pendingNotes, control, mutableState)
 
     init {
         viewModelScope.launch {
@@ -104,6 +105,7 @@ class FrameViewModel(private val app: CompanionApp, private val frame: PairedFra
             val current = channel.state()
             mutableState.value = current
             current.control?.let(manager::onControl)
+            notes.onState(current)
             mutablePhotos.value = channel.photos()
             mutableReachable.value = true
             app.frames.setName(frame.id, current.frame)

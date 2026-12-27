@@ -37,11 +37,13 @@
     <string name="locked_title">No access</string>
     <string name="locked_hint">This frame does not admit this device. If that is a mistake, ask for an invitation.</string>
     <string name="frame_unreachable">No connection to the Nextcloud of the frame.</string>
-    <string name="silence_night">The frame rests until %1$s. What you send now runs in the slideshow after that.</string>
-    <string name="silence_unreported">The Nextcloud of the frame lacks the app “Client Push”. Photos therefore take up to %1$d minutes, and nothing can be shown at once.</string>
+    <string name="silence_night">The frame rests until %1$s. Photos and notes from you appear after that.</string>
+    <string name="silence_unreported">The Nextcloud of the frame lacks the app “Client Push”. Photos and notes therefore take up to %1$d minutes, and nothing can be shown at once.</string>
     <string name="control_night">The frame rests until %1$s. The display stays off.</string>
     <string name="control_night_sent">Your photo has arrived. The frame rests until %1$s, after that it runs in the slideshow.</string>
     <string name="control_night_change">The frame rests until %1$s. After that it applies the change.</string>
+    <string name="control_night_note">The frame rests until %1$s. After that it shows your note.</string>
+    <string name="control_unreported_note">Your note will be on the frame in %1$d minutes at the latest.</string>
     <string name="control_unreported">This only works if the app “Client Push” runs on the Nextcloud of the frame.</string>
     <string name="control_unreported_sent">Your photo is on the frame within %1$d minutes at the latest.</string>
     <string name="control_unreported_change">The frame applies the change within %1$d minutes at the latest.</string>
@@ -60,6 +62,19 @@
     <string name="own_photo">Sent photo</string>
     <string name="photo_show_now">Show on the frame now</string>
     <string name="photo_delete">Delete from the frame</string>
+
+    <!-- Notes -->
+    <string name="note_write">Write a note</string>
+    <string name="note_hint">The note stays on the frame until somebody there confirms it with a tap.</string>
+    <string name="note_length">%1$d of %2$d characters</string>
+    <string name="note_not_sent">The note has not arrived. Check the internet connection and send it again.</string>
+    <string name="notes_title">Your notes</string>
+    <string name="notes_show_all">Show all %1$d notes</string>
+    <string name="notes_show_less">Show fewer</string>
+    <string name="note_on_its_way">On its way to the frame</string>
+    <string name="note_arrived">On the frame since %1$s, not read yet</string>
+    <string name="note_read">Read: %1$s</string>
+    <string name="note_today">today, %1$s</string>
 
     <!-- Sending -->
     <string name="send_choose">Choose photos</string>
@@ -88,6 +103,9 @@
     <!-- Answers of the frame -->
     <string name="control_waiting">Asking the frame.</string>
     <string name="control_shown">The frame is showing it.</string>
+    <string name="control_note">The note is on the frame.</string>
+    <string name="control_note_later">The frame does not answer. The note appears as soon as it is back.</string>
+    <string name="control_note_full">Ten of your notes are still unread on the frame. The next one can follow as soon as somebody there has confirmed some of them.</string>
     <string name="control_changed">The frame has applied the change.</string>
     <string name="control_hidden">Left out of the slideshow. You can undo this under “Hidden”.</string>
     <string name="control_shown_again">Back in the slideshow.</string>
@@ -171,11 +189,11 @@
     <string name="invite_title">Invite a participant</string>
     <string name="invite_hint">The frame creates a separate access.</string>
     <string name="invite_name">Name, for example Anna</string>
-    <string name="invite_rights">Participants send photos and let the frame show these photos, the weather, the quote or the overview. Managers are appointed only on the frame itself.</string>
+    <string name="invite_rights">Participants send photos and notes and let the frame show these photos, the weather, the news, the quote or the overview. Managers are appointed only on the frame itself.</string>
     <string name="invite_action">Invite</string>
     <string name="invite_steps">Let %1$s scan this code in the app “Frame Companion”, or send the invitation.</string>
     <string name="invite_code">QR code with the invitation</string>
     <string name="invite_warning">Whoever has the invitation gets the access. Send it only to %1$s directly.</string>
     <string name="invite_share">Send</string>
-    <string name="invite_message">Hello %1$s, with this you can send photos to the frame “%2$s”. Open the app “Frame Companion” and paste this message there:\n\n%3$s</string>
+    <string name="invite_message">Hello %1$s, with this you can send photos and notes to the frame “%2$s”. Open the app “Frame Companion” and paste this message there:\n\n%3$s</string>
 </resources>
