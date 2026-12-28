@@ -33,6 +33,11 @@ folders.</sub>
 - a [Photo Frame](https://github.com/schnebeck/photo-frame) and an invitation from it. Its page also says what the
   Nextcloud needs.
 
+## Download
+
+Open the package [`photo-frame-companion-….apk`](https://github.com/schnebeck/photo-frame-companion/releases/latest) on the phone. The first time, Android asks
+whether apps from this source may be installed.
+
 Invitations are created on the frame under *Settings → Participants → Invite a participant*. The Frame Companion scans
 the QR code that appears there.
 

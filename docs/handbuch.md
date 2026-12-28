@@ -92,9 +92,18 @@ Wer an der Bibliothek arbeitet, baut mit einer Arbeitskopie an anderer Stelle:
 
 Die Versionsnummer steht in `companion/build.gradle.kts` und ist dieselbe wie die des Rahmens.
 
-Die Release-Fassung ist mit dem Debug-Schlüssel des Rechners signiert, auf dem sie gebaut wurde.
-Ein Update lässt sich nur mit demselben Schlüssel installieren. Vor einer Veröffentlichung gehört ein
-eigener Schlüssel in `companion/build.gradle.kts`.
+## Signatur und Updates
+
+Android spielt ein Update nur ein, wenn es mit demselben Schlüssel signiert ist wie die installierte App.
+
+- Die [Pakete zum Herunterladen](https://github.com/schnebeck/photo-frame-companion/releases) sind mit dem Schlüssel des Projekts
+  signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
+  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`.
+  Prüfen lässt er sich mit `apksigner verify --print-certs <Paket>`.
+- Selbst gebaute Pakete sind mit dem Debug-Schlüssel des Rechners signiert, auf dem sie entstanden sind.
+
+Wer vom einen zum anderen wechselt, muss die App vorher deinstallieren und braucht danach eine neue Einladung. Den alten
+Zugang schließt man am Rahmen unter *Einstellungen → Teilnehmer* aus. Die geschickten Fotos können dabei bleiben.
 
 ## Aufbau
 
