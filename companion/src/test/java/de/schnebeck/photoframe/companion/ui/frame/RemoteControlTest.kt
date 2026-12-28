@@ -12,6 +12,7 @@ import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.FrameState
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
+import de.schnebeck.photoframe.link.ReportGap
 import io.mockk.coEvery
 import io.mockk.mockk
 import java.io.IOException
@@ -114,6 +115,9 @@ class RemoteControlTest {
         assertNull(state.silence(now))
         assertNull(state.copy(restsUntil = 100).silence(now))
         assertEquals(Silence.Night(Instant.ofEpochSecond(101)), state.copy(restsUntil = 101).silence(now))
-        assertEquals(Silence.Unreported(30), state.copy(looksEveryMinutes = 30).silence(now))
+        val unreported = state.copy(looksEveryMinutes = 30)
+        assertEquals(Silence.Unreported(30, gap = null), unreported.silence(now))
+        val mute = unreported.copy(reportGap = ReportGap.MUTE).silence(now)
+        assertEquals(Message(R.string.silence_mute, listOf(30)), mute?.notice())
     }
 }

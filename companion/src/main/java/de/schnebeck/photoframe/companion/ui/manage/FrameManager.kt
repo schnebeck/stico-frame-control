@@ -7,11 +7,14 @@ package de.schnebeck.photoframe.companion.ui.manage
 
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.companion.data.FrameChannel
+import de.schnebeck.photoframe.companion.data.WaitingChanges
+import de.schnebeck.photoframe.companion.ui.frame.ControlStatus
 import de.schnebeck.photoframe.companion.ui.frame.RemoteControl
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.FrameControl
 import de.schnebeck.photoframe.link.SettingsPatch
+import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -30,18 +33,30 @@ class FrameManager(
     private val remote: RemoteControl,
 ) {
     private val mutableControl = MutableStateFlow<FrameControl?>(null)
+    private val mutableWaiting = MutableStateFlow(false)
+    private val waiting = WaitingChanges(channel)
+    private val underway = mutableListOf<JsonObject>()
     private var unsent = JsonObject(emptyMap())
     private var restJob: Job? = null
-    private var underway = 0
 
     /** Settings and folders of the frame, with the changes made here. */
     val control: StateFlow<FrameControl?> = mutableControl.asStateFlow()
 
-    /** The frame does not know the latest changes yet, so its state would undo them on this display. */
-    fun onControl(current: FrameControl) {
-        if (unsent.isEmpty() && underway == 0) {
-            mutableControl.value = current
-        }
+    /** Whether changes of this device lie in the cloud and the frame has not fetched them yet. */
+    val hasWaiting: StateFlow<Boolean> = mutableWaiting.asStateFlow()
+
+    /** Changes that [current] does not contain yet stay visible, because the frame will apply them. */
+    suspend fun onControl(current: FrameControl) {
+        lookForWaiting()
+        val changes = (listOf(waiting.settings) + underway + unsent).reduce(SettingsPatch::merge)
+        val settings = SettingsPatch.apply(changes, current.settings) ?: current.settings
+        mutableControl.value = current.copy(settings = settings)
+    }
+
+    /** While this device still waits for an answer, the status of the command says enough. */
+    private suspend fun lookForWaiting() {
+        waiting.look()
+        mutableWaiting.value = !waiting.isEmpty && remote.status.value != ControlStatus.Waiting
     }
 
     /** Changes take effect here at once and travel together as soon as the hand rests. */
@@ -63,13 +78,21 @@ class FrameManager(
     }
 
     /** Runs on its own, so that the next change cannot break off a transmission. */
-    private fun send(patch: JsonObject) = scope.launch {
-        underway++
-        try {
-            remote.run(FrameCommand.ChangeSettings(patch), R.string.control_changed)
-            delay(STATE_DELAY)
-        } finally {
-            underway--
+    private fun send(patch: JsonObject) {
+        underway += patch
+        scope.launch {
+            try {
+                val reply = remote.run(FrameCommand.ChangeSettings(patch), R.string.control_changed)
+                if (reply != null) {
+                    delay(STATE_DELAY)
+                } else {
+                    lookForWaiting()
+                }
+            } catch (_: IOException) {
+                // The next look at the frame shows what has become of the change
+            } finally {
+                underway -= patch
+            }
         }
     }
 

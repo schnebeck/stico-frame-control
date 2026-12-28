@@ -64,8 +64,13 @@ Oben auf der Seite steht, warum gerade nichts sofort erscheint:
 
 - **Der Rahmen ruht**: Nachts bleibt er dunkel. Die Zeile nennt die Uhrzeit, bis zu der er ruht. Was
   nachts geschickt wird, läuft am Morgen in der Diashow, und Notizen stehen dann auf dem Bildschirm.
-- **Client Push fehlt**: Der Nextcloud fehlt die App, die den Rahmen benachrichtigt. Fotos und Notizen kommen
-  dann erst mit dem nächsten Abgleich an, und sofort zeigen geht nicht.
+- **Client Push fehlt**, **antwortet nicht** oder **meldet keine Änderungen**: Die App der Nextcloud, die den
+  Rahmen benachrichtigt, arbeitet nicht. Fotos und Notizen kommen dann erst mit dem nächsten Abgleich an,
+  und sofort zeigen geht nicht. Was zu tun ist, steht am Rahmen unter *Einstellungen → Teilnehmer*.
+
+Was Verwalter in dieser Zeit ändern, liegt in der Nextcloud, bis der Rahmen es abholt. Schalter und
+Regler bleiben auf der neuen Stellung, und unten steht „Wartet auf den Rahmen“, auch wenn die App
+zwischendurch geschlossen war.
 
 ## Daten auf dem Handy
 

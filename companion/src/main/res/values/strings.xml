@@ -38,7 +38,11 @@
     <string name="locked_hint">Dieser Rahmen lässt dieses Gerät nicht zu. Wenn das ein Versehen ist, bitte um eine Einladung.</string>
     <string name="frame_unreachable">Keine Verbindung zur Nextcloud des Rahmens.</string>
     <string name="silence_night">Der Rahmen ruht bis %1$s Uhr. Fotos und Notizen von dir erscheinen danach.</string>
-    <string name="silence_unreported">Auf der Nextcloud des Rahmens fehlt die App „Client Push“. Fotos und Notizen brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
+    <string name="silence_missing">Auf der Nextcloud des Rahmens fehlt „Client Push“ oder ist nicht eingerichtet. Fotos und Notizen brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
+    <string name="silence_unanswered">„Client Push“ auf der Nextcloud des Rahmens antwortet nicht. Fotos und Notizen brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
+    <string name="silence_mute">„Client Push“ auf der Nextcloud des Rahmens meldet keine Änderungen. Fotos und Notizen brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
+    <string name="silence_unreported">Der Rahmen erfährt von seiner Nextcloud nicht sofort, wenn etwas ankommt. Fotos und Notizen brauchen deshalb bis zu %1$d Minuten, und sofort zeigen geht nicht.</string>
+    <string name="changes_waiting">Wartet auf den Rahmen: Deine Änderungen gelten, sobald er sie abholt.</string>
     <string name="control_night">Der Rahmen ruht bis %1$s Uhr. Der Bildschirm bleibt aus.</string>
     <string name="control_night_sent">Dein Foto ist da. Der Rahmen ruht bis %1$s Uhr, danach läuft es in der Diashow.</string>
     <string name="control_night_change">Der Rahmen ruht bis %1$s Uhr. Danach übernimmt er die Änderung.</string>

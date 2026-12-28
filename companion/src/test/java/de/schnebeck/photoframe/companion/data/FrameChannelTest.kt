@@ -7,14 +7,18 @@ package de.schnebeck.photoframe.companion.data
 
 import de.schnebeck.photoframe.data.net.HttpStatusException
 import de.schnebeck.photoframe.link.DavFolder
+import de.schnebeck.photoframe.link.DavItem
+import de.schnebeck.photoframe.link.DavListing
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.LinkJson
+import de.schnebeck.photoframe.link.LinkLayout
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import io.mockk.slot
+import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
@@ -47,6 +51,20 @@ class FrameChannelTest {
         coVerify(exactly = 0) { folder.discard(any()) }
         assertNull(channel.run(FrameCommand.ShowPhoto("a"), 5.seconds))
         coVerify(exactly = 1) { folder.discard(match { it.startsWith("commands/") }) }
+    }
+
+    @Test
+    fun `commands wait in the order in which they were left`() = runTest {
+        val names = List(2) { LinkLayout.newCommandFile(it.toLong()) }
+        val items = (names.reversed() + "other.txt").map { DavItem(it, null, isFolder = false, modified = null) }
+        coEvery { folder.list("commands") } returns DavListing(items, Instant.EPOCH)
+        assertEquals(names, channel.waitingCommands())
+        val command = FrameCommand.SetHidden(setOf("a"), true)
+        val text = LinkJson.encode(FrameCommand.serializer(), command)
+        coEvery { folder.readText("commands/${names[0]}", any()) } returns text
+        coEvery { folder.readText("commands/${names[1]}", any()) } throws HttpStatusException(404)
+        assertEquals(command, channel.command(names[0]))
+        assertNull(channel.command(names[1]))
     }
 
     @Test

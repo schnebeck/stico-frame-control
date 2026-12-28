@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.FrameState
+import de.schnebeck.photoframe.link.ReportGap
 import java.time.Instant
 import java.util.Date
 
@@ -21,7 +22,7 @@ sealed interface Silence {
     data class Night(val until: Instant) : Silence
 
     /** The cloud of the frame does not report changes, so the frame only looks from time to time. */
-    data class Unreported(val minutes: Int) : Silence
+    data class Unreported(val minutes: Int, val gap: ReportGap?) : Silence
 }
 
 fun FrameState.silence(now: Instant): Silence? {
@@ -29,7 +30,7 @@ fun FrameState.silence(now: Instant): Silence? {
     val interval = looksEveryMinutes
     return when {
         end != null && end > now -> Silence.Night(end)
-        interval != null -> Silence.Unreported(interval)
+        interval != null -> Silence.Unreported(interval, reportGap)
         else -> null
     }
 }
@@ -47,7 +48,16 @@ data class Message(@StringRes val id: Int, val arguments: List<Any> = emptyList(
 /** What the silence means for all that is still to come. */
 fun Silence.notice(): Message = when (this) {
     is Silence.Night -> Message(R.string.silence_night, listOf(until))
-    is Silence.Unreported -> Message(R.string.silence_unreported, listOf(minutes))
+    is Silence.Unreported -> Message(gap.noticeId(), listOf(minutes))
+}
+
+/** The frame does not always tell the reason. */
+@StringRes
+private fun ReportGap?.noticeId(): Int = when (this) {
+    ReportGap.MISSING -> R.string.silence_missing
+    ReportGap.UNANSWERED -> R.string.silence_unanswered
+    ReportGap.MUTE -> R.string.silence_mute
+    null -> R.string.silence_unreported
 }
 
 /** What becomes of a [command] during the silence. */

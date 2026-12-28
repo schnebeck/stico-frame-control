@@ -6,7 +6,7 @@ Die App auf dem Handy richtet sich an Angehörige. Für sie gelten die üblichen
   gebracht hat. Darunter steht die häufigste Handlung: *Fotos aussuchen*, danach *Notiz schreiben*.
 - Teilnehmer sehen nur diese eine Seite. Alle Fotos, Ordner und Einstellungen gibt es nur für Verwalter.
 - Was sich nicht sofort zeigen lässt, sagt eine Zeile oben auf der Seite, bevor jemand es versucht: Der
-  Rahmen ruht, oder der Nextcloud fehlt Client Push.
+  Rahmen ruht, oder Client Push fehlt, antwortet nicht oder meldet keine Änderungen.
 - Bei jeder Notiz steht, ob sie unterwegs ist, auf dem Rahmen steht oder gelesen wurde, mit Uhrzeit. Auf
   „Gelesen“ kann man sich verlassen: Es bedeutet einen Tipp am Rahmen, nicht nur die Ankunft.
 - Beim Schreiben zählt eine Zeile die Zeichen mit. Bei 300 nimmt das Feld nichts weiter an, damit nichts
@@ -16,6 +16,8 @@ Die App auf dem Handy richtet sich an Angehörige. Für sie gelten die üblichen
 - Nach jedem Auftrag nennt eine Zeile das Ergebnis: gezeigt, Rahmen ruht, Rahmen wird benutzt oder keine
   Antwort. Der Rahmen steht oft in einem anderen Haus, man kann nicht einfach nachsehen.
 - Die Einstellungen haben dieselben Seiten und Wörter wie am Rahmen. Änderungen gehen gesammelt hinaus,
-  sobald die Hand eine knappe Sekunde ruht.
+  sobald die Hand eine knappe Sekunde ruht. Solange der Rahmen sie nicht abgeholt hat, bleiben sie sichtbar,
+  und unten steht „Wartet auf den Rahmen“. Ein Schalter, der zurückspringt, sähe wie ein Fehler aus. Die Zeile
+  steht unten, damit sich der eben angetippte Schalter nicht verschiebt.
 - Verwalter haben kein Recht, jemanden auszuschließen oder weitere Verwalter zu ernennen. So bleibt der
   Schaden begrenzt, wenn ein Handy in falsche Hände gerät.

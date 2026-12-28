@@ -38,7 +38,11 @@
     <string name="locked_hint">This frame does not admit this device. If that is a mistake, ask for an invitation.</string>
     <string name="frame_unreachable">No connection to the Nextcloud of the frame.</string>
     <string name="silence_night">The frame rests until %1$s. Photos and notes from you appear after that.</string>
-    <string name="silence_unreported">The Nextcloud of the frame lacks the app “Client Push”. Photos and notes therefore take up to %1$d minutes, and nothing can be shown at once.</string>
+    <string name="silence_missing">“Client Push” is missing on the Nextcloud of the frame or not set up. Photos and notes therefore take up to %1$d minutes, and nothing can be shown at once.</string>
+    <string name="silence_unanswered">“Client Push” on the Nextcloud of the frame does not answer. Photos and notes therefore take up to %1$d minutes, and nothing can be shown at once.</string>
+    <string name="silence_mute">“Client Push” on the Nextcloud of the frame does not report changes. Photos and notes therefore take up to %1$d minutes, and nothing can be shown at once.</string>
+    <string name="silence_unreported">The Nextcloud of the frame does not tell it at once when something arrives. Photos and notes therefore take up to %1$d minutes, and nothing can be shown at once.</string>
+    <string name="changes_waiting">Waiting for the frame: your changes take effect as soon as it fetches them.</string>
     <string name="control_night">The frame rests until %1$s. The display stays off.</string>
     <string name="control_night_sent">Your photo has arrived. The frame rests until %1$s, after that it runs in the slideshow.</string>
     <string name="control_night_change">The frame rests until %1$s. After that it applies the change.</string>

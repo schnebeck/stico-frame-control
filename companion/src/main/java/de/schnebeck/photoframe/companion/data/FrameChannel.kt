@@ -62,6 +62,19 @@ class FrameChannel(
         return name
     }
 
+    /** Names of the commands the frame has not fetched yet, in the order in which they were left. */
+    suspend fun waitingCommands(): List<String> = folder.list(LinkLayout.COMMANDS).items
+        .map { it.name }
+        .filter(LinkLayout::isCommandFile)
+        .sorted()
+
+    /** A command of this device that still lies in the cloud; null if the frame has just fetched it. */
+    suspend fun command(name: String): FrameCommand? = try {
+        read(folder, "${LinkLayout.COMMANDS}/$name", FrameCommand.serializer())
+    } catch (e: HttpStatusException) {
+        if (e.code == HttpURLConnection.HTTP_NOT_FOUND) null else throw e
+    }
+
     /**
      * Waits until the frame has carried out [command]. Null means that it does not answer; it then
      * still finds those commands that do not lose their meaning with time.

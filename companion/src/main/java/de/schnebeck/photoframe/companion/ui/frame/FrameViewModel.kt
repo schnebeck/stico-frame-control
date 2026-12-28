@@ -104,7 +104,7 @@ class FrameViewModel(private val app: CompanionApp, private val frame: PairedFra
         try {
             val current = channel.state()
             mutableState.value = current
-            current.control?.let(manager::onControl)
+            current.control?.let { manager.onControl(it) }
             notes.onState(current)
             mutablePhotos.value = channel.photos()
             mutableReachable.value = true

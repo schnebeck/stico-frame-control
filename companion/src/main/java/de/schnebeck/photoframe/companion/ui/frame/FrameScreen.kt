@@ -93,6 +93,7 @@ private fun OpenFrame(app: CompanionApp, frame: PairedFrame, onPicked: (List<Uri
     val viewModel = viewModel(key = frame.id) { FrameViewModel(app, frame) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val isReachable by viewModel.isReachable.collectAsStateWithLifecycle()
+    val hasWaiting by viewModel.manager.hasWaiting.collectAsStateWithLifecycle()
     var page by rememberSaveable(frame.id) { mutableStateOf(FramePageKind.OWN) }
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(viewModel, owner) {
@@ -112,7 +113,7 @@ private fun OpenFrame(app: CompanionApp, frame: PairedFrame, onPicked: (List<Uri
                 FramePageKind.SETTINGS -> RemoteSettingsPage(viewModel.manager, frame.invitation.frame)
             }
         }
-        ControlLine(viewModel.control)
+        ControlLine(viewModel.control, hasWaiting)
         if (isManager) {
             NavigationBar {
                 FramePageKind.entries.forEach { kind ->
@@ -128,12 +129,14 @@ private fun OpenFrame(app: CompanionApp, frame: PairedFrame, onPicked: (List<Uri
     }
 }
 
-/** Tells below every page what the frame does with the last command. */
+/** Tells below every page what the frame does with the last command, and then what it still has to fetch. */
 @Composable
-private fun ControlLine(control: RemoteControl) {
+private fun ControlLine(control: RemoteControl, hasWaiting: Boolean) {
     val status by control.status.collectAsStateWithLifecycle()
     when (val current = status) {
-        ControlStatus.Idle -> Unit
+        ControlStatus.Idle -> if (hasWaiting) {
+            StatusLine(stringResource(R.string.changes_waiting), isProblem = false)
+        }
         ControlStatus.Waiting -> Column {
             LinearProgressIndicator(Modifier.fillMaxWidth())
             StatusLine(stringResource(R.string.control_waiting), isProblem = false)
