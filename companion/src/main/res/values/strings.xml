@@ -140,6 +140,8 @@
     <string name="control_not_in_bin">The trash bin of the Nextcloud holds nothing of it any more.</string>
     <string name="control_folder_added">The frame is fetching the photos from the folder.</string>
     <string name="control_folder_removed">The folder is not part of the slideshow. It stays unchanged in the Nextcloud.</string>
+    <string name="control_subfolders_added">The frame is fetching the photos from the subfolders, too.</string>
+    <string name="control_subfolders_removed">The frame shows only photos that are directly in the folder.</string>
     <string name="control_invited">The invitation is ready.</string>
     <string name="control_no_answer">The frame does not answer. Is it switched on and connected to the Wi-Fi?</string>
     <string name="control_later">The frame does not answer. The change takes effect as soon as it is back.</string>
@@ -162,6 +164,7 @@
     <string name="photo_show_again">Show in the slideshow again</string>
     <string name="photo_delete_everywhere">Delete</string>
     <string name="photo_restore">Bring back</string>
+    <string name="pool_excerpt">The newest photos of a very large folder are listed here. The slideshow shows the older ones as well.</string>
     <string name="pool_hidden">Hidden</string>
     <string name="pool_hidden_hint">The slideshow leaves these photos out.</string>
     <string name="pool_hidden_none">The slideshow does not leave out any photo.</string>
@@ -194,6 +197,7 @@
     <string name="folders_favorites">Favourites</string>
     <string name="folders_root">All files</string>
     <string name="folders_cloud">Folders from the Nextcloud</string>
+    <string name="folders_deep">Include subfolders</string>
     <string name="folders_remove">Take out</string>
     <string name="folders_add">Add a folder</string>
     <string name="folders_add_hint">The frame only reads the folder. It changes nothing in it.</string>

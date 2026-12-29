@@ -46,8 +46,14 @@ private val PartSpacing = 8.dp
  * null ends the selection. [count] is null until the photos are known.
  */
 @Composable
-fun PoolHeader(view: String, count: Int?, selected: Int?, onSelect: (areAll: Boolean?) -> Unit) {
-    val hint = hintFor(view, count)
+fun PoolHeader(
+    view: String,
+    count: Int?,
+    selected: Int?,
+    isExcerpt: Boolean,
+    onSelect: (areAll: Boolean?) -> Unit,
+) {
+    val hint = hintFor(view, count) ?: R.string.pool_excerpt.takeIf { isExcerpt }
     Column(Modifier.fillMaxWidth().padding(horizontal = PagePadding)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val title = when {

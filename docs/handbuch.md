@@ -83,6 +83,17 @@ und *Gelöscht*. *Auswählen* oder langes Drücken nimmt mehrere Fotos auf einma
 Fotos aus den Ordnern des Kontos lassen sich ausblenden, aber nicht löschen, denn diese Ordner liest der
 Rahmen nur.
 
+Hat der Rahmen mehr als 5.000 Fotos, nennt die Liste von sehr großen Ordnern nur die neuesten. Favoriten, ausgeblendete
+Fotos und die von Teilnehmern stehen immer darin. In der Diashow laufen auch die übrigen.
+
+## Ordner wählen
+
+Unter *Ordner* legen Verwalter fest, welcher Ordner gerade läuft und welche Ordner der Nextcloud zur Diashow gehören.
+*Unterordner einbeziehen* nimmt bei einem Ordner auch alles darunter dazu, zum Beispiel ein Archiv nach Jahren. Der
+Schalter steht bei jedem Ordner und beim Hinzunehmen eines weiteren. Er erscheint, wenn auf dem Rahmen mindestens die
+Version 1.3.0 läuft. Welche Fotos dann mitlaufen, beschreibt das [Handbuch des
+Rahmens](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/handbuch.md#unterordner).
+
 ## Wenn der Rahmen nicht antwortet
 
 Oben auf der Seite steht, warum gerade nichts sofort erscheint:

@@ -81,7 +81,8 @@ fun PoolPage(viewModel: FrameViewModel) {
     }
     Column(Modifier.fillMaxSize()) {
         ViewChips(control?.folders.orEmpty(), view) { view = it }
-        PoolHeader(view, photos.size.takeIf { catalog != null }, selection?.size) { areAll ->
+        val isExcerpt = catalog?.isExcerpt == true && control?.folders.orEmpty().hasMoreThan(photos.size, view)
+        PoolHeader(view, photos.size.takeIf { catalog != null }, selection?.size, isExcerpt) { areAll ->
             selection = areAll?.let { if (it) photos.map(CatalogPhoto::id).toSet() else emptySet() }
         }
         LazyVerticalGrid(
@@ -119,6 +120,10 @@ fun PoolPage(viewModel: FrameViewModel) {
         )
     }
 }
+
+/** Whether the folder on display, or all of them together, hold more photos than the list shows. */
+private fun List<FrameFolder>.hasMoreThan(count: Int, view: String): Boolean =
+    if (view == PoolView.ALL) true else any { it.path == view && it.photoCount > count }
 
 private fun Set<String>.toggle(id: String): Set<String> = if (id in this) this - id else this + id
 

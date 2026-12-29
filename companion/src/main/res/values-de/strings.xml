@@ -140,6 +140,8 @@
     <string name="control_not_in_bin">Im Papierkorb der Nextcloud liegt nichts mehr davon.</string>
     <string name="control_folder_added">Der Rahmen holt die Fotos aus dem Ordner.</string>
     <string name="control_folder_removed">Der Ordner gehört nicht zur Diashow. In der Nextcloud bleibt er unverändert.</string>
+    <string name="control_subfolders_added">Der Rahmen holt auch die Fotos aus den Unterordnern.</string>
+    <string name="control_subfolders_removed">Der Rahmen zeigt nur Fotos, die direkt in dem Ordner liegen.</string>
     <string name="control_invited">Die Einladung ist fertig.</string>
     <string name="control_no_answer">Der Rahmen antwortet nicht. Ist er eingeschaltet und mit dem WLAN verbunden?</string>
     <string name="control_later">Der Rahmen antwortet nicht. Die Änderung gilt, sobald er wieder da ist.</string>
@@ -162,6 +164,7 @@
     <string name="photo_show_again">Wieder in der Diashow zeigen</string>
     <string name="photo_delete_everywhere">Löschen</string>
     <string name="photo_restore">Zurückholen</string>
+    <string name="pool_excerpt">Von sehr großen Ordnern stehen hier nur die neuesten Fotos. In der Diashow laufen auch die älteren.</string>
     <string name="pool_hidden">Ausgeblendet</string>
     <string name="pool_hidden_hint">Diese Fotos lässt die Diashow aus.</string>
     <string name="pool_hidden_none">Die Diashow lässt kein Foto aus.</string>
@@ -194,6 +197,7 @@
     <string name="folders_favorites">Favoriten</string>
     <string name="folders_root">Alle Dateien</string>
     <string name="folders_cloud">Ordner aus der Nextcloud</string>
+    <string name="folders_deep">Unterordner einbeziehen</string>
     <string name="folders_remove">Herausnehmen</string>
     <string name="folders_add">Ordner hinzunehmen</string>
     <string name="folders_add_hint">Der Rahmen liest den Ordner nur. Er ändert darin nichts.</string>

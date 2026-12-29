@@ -6,6 +6,7 @@
 package de.schnebeck.photoframe.companion.ui.manage
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +36,7 @@ import de.schnebeck.photoframe.link.LinkLayout
 import de.schnebeck.photoframe.ui.settings.rows.ActionRow
 import de.schnebeck.photoframe.ui.settings.rows.GroupTitle
 import de.schnebeck.photoframe.ui.settings.rows.RowLabel
+import de.schnebeck.photoframe.ui.settings.rows.SwitchRow
 
 private val PagePadding = 20.dp
 private val RowPadding = 8.dp
@@ -66,11 +68,19 @@ fun FoldersPage(manager: FrameManager) {
                     }
                 }
             }
+            folder.withSubfolders?.let { isDeep ->
+                Box(Modifier.padding(start = PagePadding)) {
+                    SwitchRow(stringResource(R.string.folders_deep), isDeep) {
+                        manager.reachSubfolders(folder.path, it)
+                    }
+                }
+            }
         }
         ActionRow(stringResource(R.string.folders_add), stringResource(R.string.folders_add_hint)) { isBrowsing = true }
     }
     if (isBrowsing) {
-        FolderBrowser(manager, used = fromAccount.map { it.path }.toSet()) { isBrowsing = false }
+        val canReachDeep = fromAccount.any { it.withSubfolders != null }
+        FolderBrowser(manager, used = fromAccount.map { it.path }.toSet(), canReachDeep) { isBrowsing = false }
     }
 }
 

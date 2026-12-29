@@ -36,6 +36,7 @@ class FrameManager(
     private val mutableWaiting = MutableStateFlow(false)
     private val waiting = WaitingChanges(channel)
     private val underway = mutableListOf<JsonObject>()
+    private val underwayDepths = mutableMapOf<String, Boolean>()
     private var unsent = JsonObject(emptyMap())
     private var restJob: Job? = null
 
@@ -50,8 +51,14 @@ class FrameManager(
         lookForWaiting()
         val changes = (listOf(waiting.settings) + underway + unsent).reduce(SettingsPatch::merge)
         val settings = SettingsPatch.apply(changes, current.settings) ?: current.settings
-        mutableControl.value = current.copy(settings = settings)
+        mutableControl.value = current.copy(settings = settings).withDepths()
     }
+
+    private fun FrameControl.withDepths(): FrameControl = copy(
+        folders = folders.map { folder ->
+            underwayDepths[folder.path]?.let { folder.copy(withSubfolders = it) } ?: folder
+        },
+    )
 
     /** While this device still waits for an answer, the status of the command says enough. */
     private suspend fun lookForWaiting() {
@@ -96,10 +103,28 @@ class FrameManager(
         }
     }
 
-    fun useFolder(path: String, isUsed: Boolean) {
+    /** Takes a folder of the Nextcloud into the slideshow, with or without its subfolders, or out of it. */
+    fun useFolder(path: String, isUsed: Boolean, withSubfolders: Boolean? = null) {
         scope.launch {
             val done = if (isUsed) R.string.control_folder_added else R.string.control_folder_removed
-            remote.run(FrameCommand.UseFolder(path, isUsed), done)
+            remote.run(FrameCommand.UseFolder(path, isUsed, withSubfolders), done)
+        }
+    }
+
+    /** Takes the subfolders of a used folder in or leaves them out. The switch moves at once. */
+    fun reachSubfolders(path: String, isDeep: Boolean) {
+        underwayDepths[path] = isDeep
+        mutableControl.update { it?.withDepths() }
+        scope.launch {
+            try {
+                val done = if (isDeep) R.string.control_subfolders_added else R.string.control_subfolders_removed
+                val reply = remote.run(FrameCommand.UseFolder(path, isUsed = true, withSubfolders = isDeep), done)
+                if (reply != null) {
+                    delay(STATE_DELAY)
+                }
+            } finally {
+                underwayDepths.remove(path, isDeep)
+            }
         }
     }
 

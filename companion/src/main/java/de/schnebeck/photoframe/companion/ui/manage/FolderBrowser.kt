@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.ui.settings.rows.ActionRow
+import de.schnebeck.photoframe.ui.settings.rows.SwitchRow
 
 private sealed interface Listing {
     data object Loading : Listing
@@ -32,10 +33,14 @@ private sealed interface Listing {
     data class Loaded(val names: List<String>) : Listing
 }
 
-/** Walks through the folders of the account. Each step asks the frame, which alone has access to them. */
+/**
+ * Walks through the folders of the account. Each step asks the frame, which alone has access to them.
+ * [canReachDeep] offers to take the subfolders along.
+ */
 @Composable
-fun FolderBrowser(manager: FrameManager, used: Set<String>, onClose: () -> Unit) {
+fun FolderBrowser(manager: FrameManager, used: Set<String>, canReachDeep: Boolean, onClose: () -> Unit) {
     var path by remember { mutableStateOf("") }
+    var isDeep by remember { mutableStateOf(false) }
     val listing by produceState<Listing>(Listing.Loading, path) {
         value = Listing.Loading
         value = manager.foldersIn(path)?.let { Listing.Loaded(it) } ?: Listing.Failed
@@ -45,6 +50,9 @@ fun FolderBrowser(manager: FrameManager, used: Set<String>, onClose: () -> Unit)
         title = { Text(path.ifEmpty { stringResource(R.string.folders_add) }) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
+                if (path.isNotEmpty() && canReachDeep) {
+                    SwitchRow(stringResource(R.string.folders_deep), isDeep) { isDeep = it }
+                }
                 if (path.isNotEmpty()) {
                     ActionRow(stringResource(R.string.browser_up)) { path = path.substringBeforeLast('/') }
                 }
@@ -67,7 +75,7 @@ fun FolderBrowser(manager: FrameManager, used: Set<String>, onClose: () -> Unit)
             TextButton(
                 onClick = {
                     onClose()
-                    manager.useFolder(path, isUsed = true)
+                    manager.useFolder(path, isUsed = true, isDeep.takeIf { canReachDeep })
                 },
                 enabled = path.isNotEmpty() && path !in used,
             ) { Text(stringResource(R.string.browser_take)) }

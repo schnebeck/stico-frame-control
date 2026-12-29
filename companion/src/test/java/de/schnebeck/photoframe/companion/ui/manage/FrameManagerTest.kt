@@ -11,10 +11,12 @@ import de.schnebeck.photoframe.companion.ui.frame.Silence
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.FrameControl
+import de.schnebeck.photoframe.link.FrameFolder
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
 import de.schnebeck.photoframe.link.SettingsPatch
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -45,7 +47,7 @@ class FrameManagerTest {
         }
         coEvery { channel.run(any(), any()) } coAnswers {
             delay(TRANSFER_TIME)
-            completed += firstArg<FrameCommand.ChangeSettings>().changes
+            (firstArg<FrameCommand>() as? FrameCommand.ChangeSettings)?.let { completed += it.changes }
             Reply(Outcome.DONE)
         }
         return FrameManager(scope, channel, RemoteControl(scope, channel) { silence }).apply {
@@ -83,6 +85,22 @@ class FrameManagerTest {
         advanceUntilIdle()
         manager.onControl(FrameControl(zoomOff, emptyList()))
         assertEquals(zoomOff, manager.control.value?.settings)
+    }
+
+    @Test
+    fun `the switch for subfolders does not jump back while the frame is at work`() = runTest {
+        val folders = listOf(FrameFolder("/A", 1, withSubfolders = false), FrameFolder("/B", 1, withSubfolders = false))
+        val manager = manager(this)
+        manager.onControl(FrameControl(before, folders))
+        manager.reachSubfolders("/A", isDeep = true)
+        val depths = { manager.control.value?.folders?.map { it.withSubfolders } }
+        assertEquals(listOf(true, false), depths())
+        manager.onControl(FrameControl(before, folders))
+        assertEquals(listOf(true, false), depths())
+        advanceUntilIdle()
+        coVerify { channel.run(FrameCommand.UseFolder("/A", isUsed = true, withSubfolders = true), any()) }
+        manager.onControl(FrameControl(before, folders))
+        assertEquals(listOf(false, false), depths())
     }
 
     @Test
