@@ -135,7 +135,7 @@ Android spielt ein Update nur ein, wenn es mit demselben Schlüssel signiert ist
 
 - Die [Pakete zum Herunterladen](https://github.com/schnebeck/stico-frame-control/releases) sind mit dem Schlüssel des
   Projekts signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
-  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`. Prüfen lässt er
+  `B1:DE:51:CF:2B:3F:B4:C0:0D:76:E9:CA:9E:E0:E4:2D:5C:C2:79:29:C7:6B:F9:96:B3:8C:A3:39:18:5D:EC:CC`. Prüfen lässt er
   sich mit `apksigner verify --print-certs <Paket>`.
 - Selbst gebaute Pakete sind mit dem Debug-Schlüssel des Rechners signiert, auf dem sie entstanden sind.
 

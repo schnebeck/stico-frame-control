@@ -30,7 +30,7 @@ class PhotoPoolTest {
     private val channel = mockk<FrameChannel>()
     private val commands = mutableListOf<FrameCommand>()
     private val fromAccount = CatalogPhoto("1.jpg", "/Photos/a.jpg", "/Photos")
-    private val fromAnna = CatalogPhoto("2.jpg", "/PhotoFrame/x.jpg", "/PhotoFrame", sender = "Anna")
+    private val fromAnna = CatalogPhoto("2.jpg", "/Stico-Photoframe/x.jpg", "/Stico-Photoframe", sender = "Anna")
     private val catalog = Catalog(listOf(fromAccount, fromAnna))
 
     private fun TestScope.pool(answer: Reply?): PhotoPool {
