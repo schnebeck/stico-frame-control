@@ -2,12 +2,12 @@
 
 # Stico Frame Control
 
-**Photos and notes from the phone to the frame**
+**Photos, videos and notes from the phone to the frame**
 
-Stico is short for **St**ay-**i**n-**co**ntact. The app sends photos and notes from the phone to a frame with [Stico
-Photo Frame](https://github.com/schnebeck/stico-photo-frame) and controls it from afar. Everything runs through the
-Nextcloud of the frame: no VPN, no Google services and no further server. Those invited need no account in the
-Nextcloud.
+Stico is short for **St**ay-**i**n-**co**ntact. The app sends photos, short videos and notes from the phone to a frame
+with [Stico Photo Frame](https://github.com/schnebeck/stico-photo-frame) and controls it from afar. Everything runs
+through the Nextcloud of the frame: no VPN, no Google services and no further server. Those invited need no account in
+the Nextcloud.
 
 **20 testers wanted:** Both apps are on their way to the Google Play Store. If you would like to test them for 14 days
 before that, the [call for testers](https://github.com/schnebeck/stico-photo-frame/issues/1) tells you how.
@@ -27,6 +27,7 @@ folders.</sub>
 ## What the app can do
 
 - choose photos or share them from the gallery, even without a network; they then leave by themselves later
+- send videos, at most their first minute; the frame plays them without sound until somebody turns it on there
 - show your own photos, the overview, the weather, the news or the quote of the day on the frame
 - send notes and see when they were read
 - for managers: favourites, hidden and deleted photos, folders, settings and invitations
@@ -44,8 +45,9 @@ folders.</sub>
 Open the package [`stico-frame-control-….apk`](https://github.com/schnebeck/stico-frame-control/releases/latest) on
 the phone. The first time, Android asks whether apps from this source may be installed.
 
-Invitations are created on the frame under *Settings → Participants → Invite a participant*. The app scans
-the QR code that appears there.
+Invitations are created on the frame under *Settings → Participants → Invite a participant*. The app scans the QR code
+that appears there. The [setup guide](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/setup/README.md)
+shows every step with pictures.
 
 ## Building
 
@@ -61,6 +63,9 @@ adb install -r companion/build/outputs/apk/release/stico-frame-control-*-release
 ## More
 
 - [Common description of both apps](https://github.com/schnebeck/stico-photo-frame)
+- [Setup guide](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/setup/README.md) for the Nextcloud, the
+  frame and the phones
+- [Privacy policy](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/en.md)
 - [Manual of Stico Frame Control](docs/handbuch.md) and [design notes](docs/bedienkonzept.md), both in German
 - [Shared library](https://github.com/schnebeck/stico-core)
 

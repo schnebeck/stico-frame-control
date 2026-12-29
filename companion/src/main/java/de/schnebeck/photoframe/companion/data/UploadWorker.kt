@@ -52,14 +52,25 @@ class UploadWorker(context: Context, parameters: WorkerParameters) : CoroutineWo
     private suspend fun sendAll(frame: PairedFrame, channel: FrameChannel) {
         while (true) {
             val item = app.outbox.next(frame.id) ?: return
-            channel.sendPhoto(item.file, item.name)
+            val isSent = send(item, channel)
             app.outbox.onSent(item)
-            app.outbox.onProblem(null)
-            if (item.isShownAtOnce) {
+            app.outbox.onProblem(if (isSent) null else SendProblem.TOO_LARGE)
+            if (isSent && item.isShownAtOnce) {
                 val file = channel.post(FrameCommand.ShowOwnPhoto(item.name))
                 app.outbox.onAnnounced(Announcement(frame.id, item.name, file, System.currentTimeMillis()))
             }
         }
+    }
+
+    /** Returns false for a file that this server will never take, so that it does not hold up the others. */
+    private suspend fun send(item: OutboxItem, channel: FrameChannel): Boolean = try {
+        channel.sendPhoto(item.file, item.name)
+        true
+    } catch (e: HttpStatusException) {
+        if (e.code != HttpURLConnection.HTTP_ENTITY_TOO_LARGE) {
+            throw e
+        }
+        false
     }
 
     private suspend fun onRefused(frame: PairedFrame, code: Int): Boolean {

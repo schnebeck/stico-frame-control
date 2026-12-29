@@ -8,6 +8,7 @@ package de.schnebeck.photoframe.companion.data
 import android.content.Context
 import android.util.Log
 import de.schnebeck.photoframe.data.image.ImageScaler
+import de.schnebeck.photoframe.link.LinkLayout
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -21,8 +22,14 @@ class ThumbStore(context: Context) {
     private val scaler = ImageScaler { THUMB_EDGE }
     private val permits = Semaphore(MAX_PARALLEL)
 
-    /** Picture of a photo this device has sent. */
+    /**
+     * Picture of a photo this device has sent. For the sake of a small picture no whole video is loaded
+     * again, so there may be none of a video.
+     */
     suspend fun ofOwn(frame: String, name: String, channel: FrameChannel): File? = load(frame, name) { target ->
+        if (LinkLayout.isVideo(name)) {
+            throw IOException("Only the first picture is kept here")
+        }
         val original = File(target.path + ".full")
         try {
             channel.loadPhoto(name, original)

@@ -4,6 +4,9 @@ Die App auf dem Handy richtet sich an Angehörige. Für sie gelten die üblichen
 
 - Die Startseite zeigt einen messingfarbenen Rahmen mit dem, was dieses Handy zuletzt auf das Display
   gebracht hat. Darunter steht die häufigste Handlung: *Fotos aussuchen*, danach *Notiz schreiben*.
+- Vor dem Senden eines Videos steht da, was auf dem Rahmen ankommt: höchstens eine Minute, verkleinert, ohne
+  Aufnahmeort und zunächst stumm. Den Ton kann das Handy nicht einschalten. Wer nicht im Raum ist, weiß nicht, ob
+  dort gerade jemand schläft oder telefoniert.
 - Teilnehmer sehen nur diese eine Seite. Alle Fotos, Ordner und Einstellungen gibt es nur für Verwalter.
 - Was sich nicht sofort zeigen lässt, sagt eine Zeile oben auf der Seite, bevor jemand es versucht: Der
   Rahmen ruht, oder Client Push fehlt, antwortet nicht oder meldet keine Änderungen.

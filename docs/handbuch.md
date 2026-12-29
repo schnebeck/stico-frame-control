@@ -6,6 +6,9 @@ beschreibt Einrichten, Bedienen und Bauen. Das Gegenstück auf dem Tablet hat ei
 
 ## Einrichten
 
+Schritt für Schritt und mit Bildern erklärt das die [Anleitung zum
+Einrichten](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/einrichtung/handy.md). Kurz gefasst:
+
 Auf dem Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den QR-Code mit Stico Frame Control
 scannen. Jede Person bekommt einen eigenen Zugang, der nur zu ihrem Ordner führt. Was die Nextcloud dafür braucht und
 was Teilnehmer und Verwalter dürfen, steht im Handbuch des Rahmens unter [*Teilnehmer und Stico Frame
@@ -13,12 +16,19 @@ Control*](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/handbuch
 
 Handy und Rahmen tragen dieselbe Versionsnummer.
 
-## Fotos schicken
+## Fotos und Videos schicken
 
-In der App *Fotos aussuchen* antippen, oder in der Galerie ein Foto teilen und dort *Auf den Fotorahmen*
+In der App *Fotos oder Videos aussuchen* antippen, oder in der Galerie etwas teilen und dort *Auf den Fotorahmen*
 wählen. Vor dem Senden verkleinert die App das Foto auf höchstens 2560 Pixel. Aufnahmedatum und Bildtext
 bleiben erhalten, Standort und Angaben zur Kamera nicht. Ohne Netz warten die Fotos und gehen später von
 selbst hinaus.
+
+Von einem **Video** kommt höchstens die erste Minute an. Die App rechnet es vorher klein, auf 720 Pixel an der kurzen
+Seite. Das dauert je nach Handy so lange wie das Video selbst, auf dem Bildschirm steht, wie weit sie ist. Aufnahmeort
+und Angaben zur Kamera fallen auch hier weg, der Ton bleibt erhalten. Der Rahmen spielt das Video trotzdem stumm. Den
+Ton schaltet dort jemand mit einem Tipp ein, vom Handy aus geht das nicht.
+
+Sind Videos am Rahmen abgeschaltet, heißt der Knopf *Fotos aussuchen*, und die App bietet keine Videos an.
 
 ## Notizen schreiben
 

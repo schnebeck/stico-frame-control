@@ -62,6 +62,7 @@ private val ButtonHeight = 56.dp
 fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
     val photos by viewModel.photos.collectAsStateWithLifecycle()
     val onDisplay by viewModel.onDisplay.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val notes by viewModel.notes.notes.collectAsStateWithLifecycle()
     var opened by remember { mutableStateOf<Showable.OwnPhoto?>(null) }
     var isWriting by rememberSaveable { mutableStateOf(false) }
@@ -80,10 +81,7 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
         wide {
             Column(verticalArrangement = Arrangement.spacedBy(PartSpacing)) {
                 FrameHero(onDisplay, viewModel::thumb)
-                Button(
-                    onClick = { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = ButtonHeight),
-                ) { Text(stringResource(R.string.send_choose), style = MaterialTheme.typography.titleMedium) }
+                ChooseButton(showsVideos = state?.showsVideos == true) { picker.launch(PickVisualMediaRequest(it)) }
                 SendingLine(viewModel)
                 FilledTonalButton(
                     onClick = { isWriting = true },
@@ -108,8 +106,9 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
             val wish = Showable.OwnPhoto(name)
             RemotePicture(
                 key = name,
-                description = stringResource(R.string.own_photo),
+                description = stringResource(if (wish.isVideo) R.string.own_video else R.string.own_photo),
                 modifier = Modifier.aspectRatio(1f).clickable { opened = wish },
+                isVideo = wish.isVideo,
             ) { viewModel.thumb(wish) }
         }
     }
@@ -122,17 +121,28 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
 private fun LazyGridScope.wide(content: @Composable () -> Unit) =
     item(span = { GridItemSpan(maxLineSpan) }) { content() }
 
+/** Only a frame that shows videos is offered some. */
+@Composable
+private fun ChooseButton(showsVideos: Boolean, onChoose: (PickVisualMedia.VisualMediaType) -> Unit) {
+    val kinds = if (showsVideos) PickVisualMedia.ImageAndVideo else PickVisualMedia.ImageOnly
+    val label = if (showsVideos) R.string.send_choose_videos else R.string.send_choose
+    Button({ onChoose(kinds) }, Modifier.fillMaxWidth().heightIn(min = ButtonHeight)) {
+        Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
 @Composable
 private fun SendingLine(viewModel: FrameViewModel) {
     val waiting by viewModel.waiting.collectAsStateWithLifecycle(initialValue = 0)
     val problem by viewModel.sendProblem.collectAsStateWithLifecycle()
-    if (waiting == 0) {
+    if (waiting == 0 && problem != SendProblem.TOO_LARGE) {
         return
     }
     val text = when (problem) {
         null -> pluralStringResource(R.plurals.send_waiting, waiting, waiting)
         SendProblem.CLOUD_FULL -> stringResource(R.string.send_cloud_full)
         SendProblem.REFUSED -> stringResource(R.string.send_refused)
+        SendProblem.TOO_LARGE -> stringResource(R.string.send_too_large)
     }
     Text(text, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
 }

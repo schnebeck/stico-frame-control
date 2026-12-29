@@ -2,12 +2,13 @@
 
 # Stico Frame Control
 
-**Fotos und Notizen vom Handy auf den Rahmen**
+**Fotos, Videos und Notizen vom Handy auf den Rahmen**
 
 Stico steht für **St**ay-**i**n-**co**ntact, also in Kontakt bleiben. Foto aussuchen, abschicken, und schon ist es bei
 den Eltern im Wohnzimmer zu sehen: Die App bringt Fotos auf ein Tablet, auf dem der Fotorahmen [Stico Photo
 Frame](https://github.com/schnebeck/stico-photo-frame/blob/main/README.de.md) läuft, auf Wunsch mit ein paar Worten
-dazu. Auch kurze Notizen kommen so auf den Rahmen, und auf dem Handy ist zu sehen, ob sie gelesen sind.
+dazu. Kurze Videos gehen genauso. Auch Notizen kommen so auf den Rahmen, und auf dem Handy ist zu sehen, ob sie gelesen
+sind.
 
 Alles läuft über die Nextcloud des Rahmens. Ein eigenes Konto braucht man dort nicht, ein VPN oder Google-Dienste auch
 nicht.
@@ -29,6 +30,7 @@ alles Nötige im [Aufruf](https://github.com/schnebeck/stico-photo-frame/issues/
 ## Was die App kann
 
 - Fotos aussuchen oder direkt aus der Galerie teilen. Ohne Empfang warten sie und gehen später von selbst hinaus.
+- Videos schicken, höchstens die erste Minute. Der Rahmen spielt sie stumm, bis dort jemand den Ton einschaltet.
 - eigene Fotos, Überblick, Wetter, Nachrichten oder den Spruch des Tages auf den Rahmen holen
 - Notizen schreiben und nachsehen, wann sie gelesen wurden
 - als Verwalter Fotos, Ordner und Einstellungen des Rahmens pflegen und weitere Teilnehmer einladen
@@ -44,11 +46,14 @@ Die App spricht Deutsch und Englisch, je nachdem, wie das Handy eingestellt ist.
 2. Am Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen.
 3. Den QR-Code, der dort erscheint, mit Stico Frame Control scannen.
 
-Was die Nextcloud mitbringen muss, steht in der [gemeinsamen Beschreibung beider
-Apps](https://github.com/schnebeck/stico-photo-frame/blob/main/README.de.md#was-man-dafür-braucht).
+Mit Bildern und Tipps für den Fall, dass etwas klemmt, steht das in der [Anleitung zum
+Einrichten](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/einrichtung/README.md). Sie erklärt auch, was
+die Nextcloud mitbringen muss.
 
 ## Zum Weiterlesen
 
+- [Anleitung zum Einrichten](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/einrichtung/README.md) von
+  Nextcloud, Rahmen und Handys
 - [Handbuch](docs/handbuch.md), auch mit der Anleitung zum Bauen
 - [Bedienkonzept](docs/bedienkonzept.md)
 - [Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md)

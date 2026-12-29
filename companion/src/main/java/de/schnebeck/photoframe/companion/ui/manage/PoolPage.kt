@@ -156,8 +156,11 @@ private fun PoolCell(
             .semantics { selected = isSelected == true }
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
     ) {
-        val description = photo.caption ?: stringResource(R.string.pool_photo)
-        RemotePicture(photo.id, description, Modifier.fillMaxSize()) { viewModel.thumb(Showable.PoolPhoto(photo)) }
+        val description = photo.caption
+            ?: stringResource(if (photo.isVideo) R.string.pool_video else R.string.pool_photo)
+        RemotePicture(photo.id, description, Modifier.fillMaxSize(), isVideo = photo.isVideo) {
+            viewModel.thumb(Showable.PoolPhoto(photo))
+        }
         if (photo.isFavorite) {
             Icon(
                 painterResource(CoreR.drawable.ic_heart),

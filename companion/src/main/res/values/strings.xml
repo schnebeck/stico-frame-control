@@ -52,7 +52,7 @@
     <string name="control_night_note">Der Rahmen ruht bis %1$s Uhr. Danach zeigt er deine Notiz.</string>
     <string name="control_unreported_note">Deine Notiz ist spätestens in %1$d Minuten auf dem Rahmen.</string>
     <string name="control_unreported">Das geht nur, wenn auf der Nextcloud des Rahmens die App „Client Push“ läuft.</string>
-    <string name="control_unreported_sent">Dein Foto ist spätestens in %1$d Minuten auf dem Rahmen.</string>
+    <string name="control_unreported_sent">Deine Sendung ist spätestens in %1$d Minuten auf dem Rahmen.</string>
     <string name="control_unreported_change">Der Rahmen übernimmt die Änderung spätestens in %1$d Minuten.</string>
     <string name="tab_own">Senden</string>
     <string name="tab_pool">Alle Fotos</string>
@@ -67,6 +67,7 @@
     <string name="own_title">Von dir geschickt</string>
     <string name="own_none">Noch keine Fotos</string>
     <string name="own_photo">Geschicktes Foto</string>
+    <string name="own_video">Geschicktes Video</string>
     <string name="photo_show_now">Jetzt auf dem Rahmen zeigen</string>
     <string name="photo_delete">Vom Rahmen löschen</string>
 
@@ -85,26 +86,35 @@
 
     <!-- Sending -->
     <string name="send_choose">Fotos aussuchen</string>
+    <string name="send_choose_videos">Fotos oder Videos aussuchen</string>
     <plurals name="send_title">
         <item quantity="one">%1$d Foto senden</item>
         <item quantity="other">%1$d Fotos senden</item>
     </plurals>
+    <plurals name="send_title_videos">
+        <item quantity="one">%1$d Video senden</item>
+        <item quantity="other">%1$d Videos senden</item>
+    </plurals>
+    <string name="send_title_mixed">%1$d Fotos und Videos senden</string>
     <string name="send_frame">Rahmen</string>
     <string name="send_caption">Bildtext</string>
-    <string name="send_caption_hint">Steht auf dem Rahmen unter dem Foto. Ohne Eingabe bleibt ein vorhandener Text.</string>
+    <string name="send_caption_hint">Steht auf dem Rahmen unter dem Bild. Ohne Eingabe bleibt ein vorhandener Text.</string>
+    <string name="send_video_hint">Von einem Video kommt höchstens die erste Minute an, verkleinert und ohne Aufnahmeort. Der Rahmen spielt es stumm; den Ton schaltet dort jemand mit einem Tippen ein.</string>
     <string name="send_show_at_once">Gleich zeigen</string>
     <string name="send_show_at_once_hint">Sonst erscheint es im Lauf der Diashow.</string>
     <string name="send_action">Senden</string>
-    <string name="send_preparing">Foto %1$d von %2$d wird vorbereitet</string>
+    <string name="send_preparing">%1$d von %2$d wird vorbereitet</string>
     <plurals name="send_waiting">
-        <item quantity="one">%1$d Foto ist unterwegs. Ohne Internet wartet es.</item>
-        <item quantity="other">%1$d Fotos sind unterwegs. Ohne Internet warten sie.</item>
+        <item quantity="one">%1$d Sendung ist unterwegs. Ohne Internet wartet sie.</item>
+        <item quantity="other">%1$d Sendungen sind unterwegs. Ohne Internet warten sie.</item>
     </plurals>
-    <string name="send_cloud_full">Die Nextcloud des Rahmens hat keinen Speicherplatz mehr. Die Fotos warten.</string>
-    <string name="send_refused">Die Nextcloud des Rahmens nimmt keine Fotos an. Die Fotos warten.</string>
+    <string name="send_cloud_full">Die Nextcloud des Rahmens hat keinen Speicherplatz mehr. Was du geschickt hast, wartet.</string>
+    <string name="send_refused">Die Nextcloud des Rahmens nimmt nichts an. Was du geschickt hast, wartet.</string>
+    <string name="send_no_videos">Dieser Rahmen zeigt keine Videos. Entweder sind sie in seinen Einstellungen ausgeschaltet, oder seine App braucht ein Update.</string>
+    <string name="send_too_large">Ein Video war für die Nextcloud des Rahmens zu groß und wurde nicht geschickt.</string>
     <plurals name="send_unreadable">
-        <item quantity="one">%1$d Foto lässt sich nicht lesen und wurde ausgelassen.</item>
-        <item quantity="other">%1$d Fotos lassen sich nicht lesen und wurden ausgelassen.</item>
+        <item quantity="one">%1$d Datei lässt sich nicht lesen und wurde ausgelassen.</item>
+        <item quantity="other">%1$d Dateien lassen sich nicht lesen und wurden ausgelassen.</item>
     </plurals>
 
     <!-- Answers of the frame -->
@@ -135,6 +145,7 @@
     <!-- All photos -->
     <string name="pool_none">Hier sind keine Fotos.</string>
     <string name="pool_photo">Foto des Rahmens</string>
+    <string name="pool_video">Video des Rahmens</string>
     <string name="photo_is_favorite">Favorit</string>
     <string name="photo_favorite_on">Zu den Favoriten</string>
     <string name="photo_favorite_off">Aus den Favoriten nehmen</string>

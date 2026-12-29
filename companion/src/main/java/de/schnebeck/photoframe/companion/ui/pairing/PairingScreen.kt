@@ -74,11 +74,14 @@ fun PairingScreen(
     ) {
         Text(stringResource(R.string.pairing_title), style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.pairing_scan))
-        CameraPane(
-            isScanning = !state.isChecking,
-            onCode = { viewModel.onScanned(it, onPaired) },
-            modifier = Modifier.widthIn(max = PaneWidth).fillMaxWidth().aspectRatio(PANE_RATIO),
-        )
+        // An invitation that has come as a text needs no camera, and no permission for it
+        if (received?.invitation == null || state.problem != null) {
+            CameraPane(
+                isScanning = !state.isChecking,
+                onCode = { viewModel.onScanned(it, onPaired) },
+                modifier = Modifier.widthIn(max = PaneWidth).fillMaxWidth().aspectRatio(PANE_RATIO),
+            )
+        }
         if (state.isChecking) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
         }

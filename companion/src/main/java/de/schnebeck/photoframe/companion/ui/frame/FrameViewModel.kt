@@ -18,6 +18,7 @@ import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.link.CatalogPhoto
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.FrameState
+import de.schnebeck.photoframe.link.LinkLayout
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -39,9 +40,15 @@ import kotlinx.coroutines.launch
 
 /** Something the frame can show at once. */
 sealed interface Showable {
-    data class OwnPhoto(val name: String) : Showable
+    val isVideo: Boolean get() = false
 
-    data class PoolPhoto(val photo: CatalogPhoto) : Showable
+    data class OwnPhoto(val name: String) : Showable {
+        override val isVideo get() = LinkLayout.isVideo(name)
+    }
+
+    data class PoolPhoto(val photo: CatalogPhoto) : Showable {
+        override val isVideo get() = photo.isVideo
+    }
 
     data class Page(val kind: Interlude) : Showable
 }

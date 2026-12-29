@@ -42,7 +42,7 @@ class FrameChannel(
         .map { it.name }
 
     suspend fun sendPhoto(file: File, name: String) =
-        folder.upload("${LinkLayout.PHOTOS}/$name", file, "image/jpeg")
+        folder.upload("${LinkLayout.PHOTOS}/$name", file, if (LinkLayout.isVideo(name)) "video/mp4" else "image/jpeg")
 
     suspend fun deletePhoto(name: String) = folder.delete("${LinkLayout.PHOTOS}/$name")
 

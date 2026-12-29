@@ -54,6 +54,7 @@ fun PhotoSheet(
                 description = lines.firstOrNull(),
                 modifier = Modifier.fillMaxWidth().aspectRatio(PICTURE_RATIO),
                 contentScale = ContentScale.Fit,
+                isVideo = wish.isVideo,
             ) { load(wish) }
             lines.forEachIndexed { index, line ->
                 val fonts = MaterialTheme.typography

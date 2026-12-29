@@ -52,7 +52,7 @@
     <string name="control_night_note">The frame rests until %1$s. After that it shows your note.</string>
     <string name="control_unreported_note">Your note will be on the frame in %1$d minutes at the latest.</string>
     <string name="control_unreported">This only works if the app “Client Push” runs on the Nextcloud of the frame.</string>
-    <string name="control_unreported_sent">Your photo is on the frame within %1$d minutes at the latest.</string>
+    <string name="control_unreported_sent">What you have sent is on the frame within %1$d minutes at the latest.</string>
     <string name="control_unreported_change">The frame applies the change within %1$d minutes at the latest.</string>
     <string name="tab_own">Send</string>
     <string name="tab_pool">All photos</string>
@@ -67,6 +67,7 @@
     <string name="own_title">Sent by you</string>
     <string name="own_none">No photos yet</string>
     <string name="own_photo">Sent photo</string>
+    <string name="own_video">Sent video</string>
     <string name="photo_show_now">Show on the frame now</string>
     <string name="photo_delete">Delete from the frame</string>
 
@@ -85,26 +86,35 @@
 
     <!-- Sending -->
     <string name="send_choose">Choose photos</string>
+    <string name="send_choose_videos">Choose photos or videos</string>
     <plurals name="send_title">
         <item quantity="one">Send %1$d photo</item>
         <item quantity="other">Send %1$d photos</item>
     </plurals>
+    <plurals name="send_title_videos">
+        <item quantity="one">Send %1$d video</item>
+        <item quantity="other">Send %1$d videos</item>
+    </plurals>
+    <string name="send_title_mixed">Send %1$d photos and videos</string>
     <string name="send_frame">Frame</string>
     <string name="send_caption">Caption</string>
     <string name="send_caption_hint">Appears below the photo on the frame. If empty, an existing text stays.</string>
+    <string name="send_video_hint">At most the first minute of a video arrives, made smaller and without the place of recording. The frame plays it silently; somebody there turns on the sound with a tap.</string>
     <string name="send_show_at_once">Show at once</string>
     <string name="send_show_at_once_hint">Otherwise it appears in the course of the slideshow.</string>
     <string name="send_action">Send</string>
-    <string name="send_preparing">Preparing photo %1$d of %2$d</string>
+    <string name="send_preparing">Preparing %1$d of %2$d</string>
     <plurals name="send_waiting">
-        <item quantity="one">%1$d photo is on its way. Without internet it waits.</item>
-        <item quantity="other">%1$d photos are on their way. Without internet they wait.</item>
+        <item quantity="one">%1$d item is on its way. Without internet it waits.</item>
+        <item quantity="other">%1$d items are on their way. Without internet they wait.</item>
     </plurals>
-    <string name="send_cloud_full">The Nextcloud of the frame has no space left. The photos are waiting.</string>
-    <string name="send_refused">The Nextcloud of the frame does not accept photos. The photos are waiting.</string>
+    <string name="send_cloud_full">The Nextcloud of the frame has no space left. What you have sent is waiting.</string>
+    <string name="send_refused">The Nextcloud of the frame does not accept anything. What you have sent is waiting.</string>
+    <string name="send_no_videos">This frame shows no videos. Either they are switched off in its settings, or its app needs an update.</string>
+    <string name="send_too_large">A video was too large for the Nextcloud of the frame and was not sent.</string>
     <plurals name="send_unreadable">
-        <item quantity="one">%1$d photo cannot be read and was left out.</item>
-        <item quantity="other">%1$d photos cannot be read and were left out.</item>
+        <item quantity="one">%1$d file cannot be read and was left out.</item>
+        <item quantity="other">%1$d files cannot be read and were left out.</item>
     </plurals>
 
     <!-- Answers of the frame -->
@@ -135,6 +145,7 @@
     <!-- All photos -->
     <string name="pool_none">There are no photos here.</string>
     <string name="pool_photo">Photo of the frame</string>
+    <string name="pool_video">Video of the frame</string>
     <string name="photo_is_favorite">Favourite</string>
     <string name="photo_favorite_on">Add to favourites</string>
     <string name="photo_favorite_off">Remove from favourites</string>

@@ -15,6 +15,8 @@ import de.schnebeck.photoframe.companion.data.PendingNotes
 import de.schnebeck.photoframe.companion.data.PhotoPreparer
 import de.schnebeck.photoframe.companion.data.ThumbStore
 import de.schnebeck.photoframe.companion.data.UploadWorker
+import de.schnebeck.photoframe.companion.data.VideoInspector
+import de.schnebeck.photoframe.companion.data.VideoPreparer
 import de.schnebeck.photoframe.data.metadata.XmpCaptionParser
 import de.schnebeck.photoframe.data.net.HttpClients
 import de.schnebeck.photoframe.data.webdav.PropfindParser
@@ -28,6 +30,8 @@ class CompanionApp : Application() {
     val thumbs by lazy { ThumbStore(this) }
     val pendingNotes by lazy { PendingNotes(File(noBackupFilesDir, "notes.json")) }
     val preparer by lazy { PhotoPreparer(this, XmpCaptionParser { Xml.newPullParser() }) }
+    val inspector by lazy { VideoInspector(this) }
+    val videoPreparer by lazy { VideoPreparer(this, inspector) }
     private val http by lazy { HttpClients.create("PhotoFrameCompanion/" + BuildConfig.VERSION_NAME) }
     private val parser = PropfindParser { Xml.newPullParser() }
 

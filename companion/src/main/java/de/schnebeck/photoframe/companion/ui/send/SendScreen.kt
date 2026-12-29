@@ -11,11 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -29,16 +26,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil3.compose.AsyncImage
 import de.schnebeck.photoframe.companion.CompanionApp
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.companion.data.PairedFrame
@@ -48,9 +44,8 @@ import de.schnebeck.photoframe.ui.settings.rows.SwitchRow
 private const val MAX_CAPTION_LENGTH = 200
 private val PagePadding = 24.dp
 private val PartSpacing = 16.dp
-private val PreviewHeight = 220.dp
 
-/** Asks for the frame and a caption before the chosen photos go on their way. */
+/** Asks for the frame and a caption before the chosen photos and videos go on their way. */
 @Composable
 fun SendScreen(
     app: CompanionApp,
@@ -60,6 +55,7 @@ fun SendScreen(
     onClose: (PairedFrame?) -> Unit,
 ) {
     val viewModel = viewModel { SendViewModel(app) }
+    val videos = remember(photos) { photos.filter(app.inspector::isVideo).toSet() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     var targetId by rememberSaveable { mutableStateOf(preselected.id) }
     var caption by rememberSaveable { mutableStateOf("") }
@@ -71,7 +67,7 @@ fun SendScreen(
     }
     val finished = state as? SendState.Finished
     LaunchedEffect(finished) {
-        if (finished?.unreadable == 0) {
+        if (finished?.isComplete == true) {
             close(target)
         }
     }
@@ -80,11 +76,11 @@ fun SendScreen(
         Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(PagePadding),
         verticalArrangement = Arrangement.spacedBy(PartSpacing),
     ) {
-        Text(
-            pluralStringResource(R.plurals.send_title, photos.size, photos.size),
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Previews(photos)
+        Text(sendTitle(photos.size, videos.size), style = MaterialTheme.typography.headlineMedium)
+        SendPreviews(photos, videos, app.inspector)
+        if (videos.isNotEmpty()) {
+            Text(stringResource(R.string.send_video_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         if (target == null) {
             Text(stringResource(R.string.locked_title), color = MaterialTheme.colorScheme.error)
         } else if (frames.size > 1) {
@@ -114,28 +110,33 @@ fun SendScreen(
             onCancel = { close(null) },
         )
     }
-    if (finished != null && finished.unreadable > 0) {
+    if (finished != null && !finished.isComplete) {
         AlertDialog(
             onDismissRequest = { close(target) },
-            text = { Text(pluralStringResource(R.plurals.send_unreadable, finished.unreadable, finished.unreadable)) },
+            text = { Text(finished.explanation()) },
             confirmButton = { TextButton(onClick = { close(target) }) { Text(stringResource(R.string.action_ok)) } },
         )
     }
 }
 
 @Composable
-private fun Previews(photos: List<Uri>) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(PartSpacing / 2)) {
-        items(photos) { uri ->
-            AsyncImage(uri, null, Modifier.height(PreviewHeight), contentScale = ContentScale.FillHeight)
-        }
-    }
+private fun sendTitle(count: Int, videos: Int): String = when (videos) {
+    0 -> pluralStringResource(R.plurals.send_title, count, count)
+    count -> pluralStringResource(R.plurals.send_title_videos, count, count)
+    else -> stringResource(R.string.send_title_mixed, count)
 }
+
+/** Says what has been left out, and why. */
+@Composable
+private fun SendState.Finished.explanation(): String = listOfNotNull(
+    if (unreadable > 0) pluralStringResource(R.plurals.send_unreadable, unreadable, unreadable) else null,
+    if (unwanted > 0) stringResource(R.string.send_no_videos) else null,
+).joinToString("\n\n")
 
 @Composable
 private fun SendButtons(state: SendState, isEnabled: Boolean, onSend: () -> Unit, onCancel: () -> Unit) {
     if (state is SendState.Preparing) {
-        LinearProgressIndicator(progress = { state.done.toFloat() / state.total }, Modifier.fillMaxWidth())
+        LinearProgressIndicator(progress = { state.progress }, Modifier.fillMaxWidth())
         Text(stringResource(R.string.send_preparing, state.done + 1, state.total))
         return
     }

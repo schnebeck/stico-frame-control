@@ -43,6 +43,18 @@ class OutboxTest {
     }
 
     @Test
+    fun `a video keeps its kind`() {
+        val outbox = Outbox(context)
+        val name = outbox.add("frame", prepared("copy.mp4", 10_000), isShownAtOnce = true)
+        assertTrue(name.endsWith(".mp4"))
+        val item = requireNotNull(outbox.next("frame"))
+        assertEquals(name, item.name)
+        assertTrue(item.isShownAtOnce)
+        outbox.onSent(item)
+        assertTrue(outbox.add("frame", prepared("copy.jpg", 10_000), isShownAtOnce = false).endsWith(".jpg"))
+    }
+
+    @Test
     fun `waiting photos survive the end of the app`() {
         Outbox(context).add("frame", prepared("a", 10_000), isShownAtOnce = false)
         val outbox = Outbox(context)

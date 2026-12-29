@@ -65,6 +65,7 @@ fun FrameHero(wish: Showable?, load: suspend (Showable) -> File?, modifier: Modi
                 description = stringResource(R.string.hero_photo),
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Fit,
+                isVideo = wish.isVideo,
             ) { load(wish) }
         }
     }

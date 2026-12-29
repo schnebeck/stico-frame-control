@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** A photo that is ready for its way to the frame. */
+/** A photo or a video that is ready for its way to the frame. */
 data class OutboxItem(
     val file: File,
     /** Name of the photo in the shared folder. */
@@ -29,6 +29,9 @@ enum class SendProblem {
     /** The Nextcloud has no space left. */
     CLOUD_FULL,
     REFUSED,
+
+    /** The server does not take files of this size. The file has been given up. */
+    TOO_LARGE,
 }
 
 /** Photos that wait for their transfer. They survive the end of the app and a time without network. */
@@ -50,21 +53,22 @@ class Outbox(context: Context) {
         val directory = File(root, frame)
         directory.mkdirs()
         val id = LinkLayout.newId()
-        val file = File(directory, id + if (isShownAtOnce) SHOW_SUFFIX else SUFFIX)
+        val suffix = if (LinkLayout.isVideo(prepared.name)) LinkLayout.VIDEO_SUFFIX else SUFFIX
+        val file = File(directory, id + (if (isShownAtOnce) SHOW_MARK else "") + suffix)
         if (!prepared.renameTo(file)) {
             prepared.copyTo(file, overwrite = true)
             prepared.delete()
         }
         mutableProblem.value = null
         mutableWaiting.value = countAll()
-        return id + SUFFIX
+        return id + suffix
     }
 
     /** The oldest waiting photo. */
     fun next(frame: String): OutboxItem? {
         val file = File(root, frame).listFiles()?.minByOrNull { it.lastModified() } ?: return null
         val id = file.name.substringBefore('.')
-        return OutboxItem(file, id + SUFFIX, file.name.endsWith(SHOW_SUFFIX))
+        return OutboxItem(file, "$id.${file.extension}", SHOW_MARK in file.name)
     }
 
     fun onSent(item: OutboxItem) {
@@ -97,6 +101,6 @@ class Outbox(context: Context) {
 
     private companion object {
         const val SUFFIX = ".jpg"
-        const val SHOW_SUFFIX = ".show.jpg"
+        const val SHOW_MARK = ".show"
     }
 }

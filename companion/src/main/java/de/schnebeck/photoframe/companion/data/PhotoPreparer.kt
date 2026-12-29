@@ -29,8 +29,8 @@ class PhotoPreparer(private val context: Context, private val captions: XmpCapti
 
     /** Returns a temporary file. An empty [caption] leaves the one of the original. */
     suspend fun prepare(photo: Uri, caption: String): File = runInterruptible(Dispatchers.IO) {
-        val original = temporaryFile()
-        val scaled = temporaryFile()
+        val original = context.temporaryFile(SUFFIX)
+        val scaled = context.temporaryFile(SUFFIX)
         try {
             copy(photo, original)
             val exif = readExif(original)
@@ -46,7 +46,7 @@ class PhotoPreparer(private val context: Context, private val captions: XmpCapti
     }
 
     private fun withCaption(scaled: File, caption: String): File {
-        val target = temporaryFile()
+        val target = context.temporaryFile(SUFFIX)
         JpegXmpWriter.write(scaled, caption, target)
         scaled.delete()
         return target
@@ -74,14 +74,16 @@ class PhotoPreparer(private val context: Context, private val captions: XmpCapti
         null
     }
 
-    private fun temporaryFile(): File {
-        val directory = File(context.cacheDir, "prepared")
-        directory.mkdirs()
-        return File.createTempFile("photo", ".jpg", directory)
-    }
-
     private companion object {
         /** Long edge of the largest usual tablet display. */
         const val MAX_EDGE = 2_560
+        const val SUFFIX = ".jpg"
     }
+}
+
+/** Place for a file on its way from another app to the outbox. */
+internal fun Context.temporaryFile(suffix: String): File {
+    val directory = File(cacheDir, "prepared")
+    directory.mkdirs()
+    return File.createTempFile("copy", suffix, directory)
 }
