@@ -7,6 +7,7 @@ package de.schnebeck.photoframe.companion.ui.frame
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
@@ -18,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -36,15 +38,18 @@ private const val SHORT_TEXT_LINES = 2
 private val RowPadding = 10.dp
 private val LineSpacing = 2.dp
 
-/** The notes of this device with their way to the frame and the time at which somebody has read them. */
+/**
+ * The notes of this device with their way to the frame and the time at which somebody has read them. A note
+ * that has been read can be shown once more with [onRepeat], which is null if the frame does not offer it.
+ */
 @Composable
-fun NotesSection(notes: List<SentNote>) {
+fun NotesSection(notes: List<SentNote>, onRepeat: ((String) -> Unit)?) {
     var isOpen by rememberSaveable { mutableStateOf(false) }
     val shown = if (isOpen) notes else notes.take(SHORT_LIST)
     Column {
         GroupTitle(stringResource(R.string.notes_title))
         shown.forEach { note ->
-            NoteRow(note, isWhole = isOpen)
+            NoteRow(note, isWhole = isOpen, onRepeat)
             HorizontalDivider()
         }
         if (notes.size > SHORT_LIST) {
@@ -55,7 +60,7 @@ fun NotesSection(notes: List<SentNote>) {
 }
 
 @Composable
-private fun NoteRow(note: SentNote, isWhole: Boolean) = Column(
+private fun NoteRow(note: SentNote, isWhole: Boolean, onRepeat: ((String) -> Unit)?) = Column(
     Modifier.fillMaxWidth().padding(vertical = RowPadding),
     verticalArrangement = Arrangement.spacedBy(LineSpacing),
 ) {
@@ -65,12 +70,19 @@ private fun NoteRow(note: SentNote, isWhole: Boolean) = Column(
         overflow = TextOverflow.Ellipsis,
     )
     val colors = MaterialTheme.colorScheme
-    Text(
-        text = progressOf(note),
-        color = if (note.readAt == null) colors.onSurfaceVariant else colors.primary,
-        fontWeight = if (note.readAt == null) FontWeight.Normal else FontWeight.Bold,
-        style = MaterialTheme.typography.bodyMedium,
-    )
+    val isRead = note.readAt != null
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = progressOf(note),
+            modifier = Modifier.weight(1f),
+            color = if (isRead) colors.primary else colors.onSurfaceVariant,
+            fontWeight = if (isRead) FontWeight.Bold else FontWeight.Normal,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (isRead && onRepeat != null) {
+            TextButton(onClick = { onRepeat(note.id) }) { Text(stringResource(R.string.note_repeat)) }
+        }
+    }
 }
 
 @Composable

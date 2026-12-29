@@ -20,7 +20,7 @@ alles Nötige im [Aufruf](https://github.com/schnebeck/stico-photo-frame/issues/
   <tr>
     <td align="center" width="25%"><img src="docs/screenshots/de/phone_send.png" width="190" alt="Foto senden"><br><sub><b>Fotos schicken</b><br>aussuchen, Bildtext dazu, abschicken</sub></td>
     <td align="center" width="25%"><img src="docs/screenshots/de/phone_home.png" width="190" alt="Startseite"><br><sub><b>Fernbedienung</b><br>Notizen, Wetter, Nachrichten auf den Rahmen holen</sub></td>
-    <td align="center" width="25%"><img src="docs/screenshots/de/phone_photos.png" width="190" alt="Alle Fotos"><br><sub><b>Fotos pflegen</b><br>Favoriten, ausblenden, löschen, zurückholen</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/de/phone_photos.png" width="190" alt="Alle Fotos"><br><sub><b>Fotos pflegen</b><br>Lieblingsfotos, ausblenden, löschen, zurückholen</sub></td>
     <td align="center" width="25%"><img src="docs/screenshots/de/phone_folders.png" width="190" alt="Ordner"><br><sub><b>Ordner wählen</b><br>welche Fotos gerade laufen</sub></td>
   </tr>
 </table>
@@ -33,7 +33,8 @@ alles Nötige im [Aufruf](https://github.com/schnebeck/stico-photo-frame/issues/
 - Videos schicken, höchstens die erste Minute. Der Rahmen spielt sie stumm, bis dort jemand den Ton einschaltet.
 - sehen, ob der Rahmen an ist, über Nacht ruht oder nicht antwortet
 - eigene Fotos, Überblick, Wetter, Nachrichten oder den Spruch des Tages auf den Rahmen holen
-- Notizen schreiben und nachsehen, wann sie gelesen wurden
+- Notizen schreiben, nachsehen, wann sie gelesen wurden, und sie bei Bedarf noch einmal zeigen
+- sehen, welche der eigenen Fotos am Rahmen ein Herz bekommen haben
 - als Verwalter Fotos, Ordner und Einstellungen des Rahmens pflegen und weitere Teilnehmer einladen
 - mehrere Rahmen versorgen
 

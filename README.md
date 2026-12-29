@@ -30,7 +30,8 @@ folders.</sub>
 - send videos, at most their first minute; the frame plays them without sound until somebody turns it on there
 - see whether the frame is on, resting for the night or not answering
 - show your own photos, the overview, the weather, the news or the quote of the day on the frame
-- send notes and see when they were read
+- send notes, see when they were read, and show them once more if needed
+- see which of your photos have been given a heart at the frame
 - for managers: favourites, hidden and deleted photos, folders, settings and invitations
 - several frames on one phone
 - German on phones set to German, English on all others

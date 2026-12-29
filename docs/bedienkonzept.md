@@ -15,6 +15,8 @@ Die App auf dem Handy richtet sich an Angehörige. Für sie gelten die üblichen
   Rahmen ruht, oder Client Push fehlt, antwortet nicht oder meldet keine Änderungen.
 - Bei jeder Notiz steht, ob sie unterwegs ist, auf dem Rahmen steht oder gelesen wurde, mit Uhrzeit. Auf
   „Gelesen“ kann man sich verlassen: Es bedeutet einen Tipp am Rahmen, nicht nur die Ankunft.
+- Bekommt ein geschicktes Foto am Rahmen ein Herz, sieht der Absender es an seinem Vorschaubild. Das ist die einzige
+  Rückmeldung zu einem Foto, und sie kostet die Menschen vor dem Rahmen keinen zusätzlichen Handgriff.
 - Beim Schreiben zählt eine Zeile die Zeichen mit. Bei 300 nimmt das Feld nichts weiter an, damit nichts
   unbemerkt verloren geht.
 - Aufräumen geht für viele Fotos auf einmal. Nur das Löschen fragt nach, denn alles andere lässt sich mit

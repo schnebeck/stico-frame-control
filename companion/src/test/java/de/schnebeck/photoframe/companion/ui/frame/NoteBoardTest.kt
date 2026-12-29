@@ -16,6 +16,7 @@ import de.schnebeck.photoframe.link.NoteText
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
 import java.io.File
 import java.io.IOException
@@ -54,6 +55,14 @@ class NoteBoardTest {
         } finally {
             scope.cancel()
         }
+    }
+
+    @Test
+    fun `a read note can be shown once more`() = board(answer = null) { board, control ->
+        coEvery { channel.run(any()) } returns Reply(Outcome.DONE)
+        board.repeat("7")
+        control.completed.first { it == 1 }
+        coVerify { channel.run(FrameCommand.ShowNote("7")) }
     }
 
     private fun stateWith(vararg notes: NoteState) =

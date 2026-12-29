@@ -55,7 +55,8 @@ fun FoldersPage(manager: FrameManager) {
             manager.choose(null)
         }
         current.folders.filter { it.photoCount > 0 }.forEach { folder ->
-            val count = pluralStringResource(R.plurals.folders_photos, folder.photoCount, folder.photoCount)
+            val hint = if (folder.path == LinkLayout.FAVORITES) R.plurals.folders_hearts else R.plurals.folders_photos
+            val count = pluralStringResource(hint, folder.photoCount, folder.photoCount)
             FolderRow(folder.title(), count, active == folder.path) { manager.choose(folder.path) }
         }
         GroupTitle(stringResource(R.string.folders_cloud))

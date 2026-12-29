@@ -65,6 +65,11 @@ class NoteBoard(
         return true
     }
 
+    /** Asks the frame to show a note that somebody has read once more. */
+    fun repeat(id: String) {
+        scope.launch { control.run(FrameCommand.ShowNote(id), R.string.control_shown) }
+    }
+
     /** What the frame lists itself no longer has to be remembered here. */
     suspend fun onState(state: FrameState) = pending.remove(frame, state.notes.map { it.id }.toSet())
 

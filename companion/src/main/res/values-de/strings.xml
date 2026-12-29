@@ -77,6 +77,7 @@
     <string name="own_none">Noch keine Fotos</string>
     <string name="own_photo">Geschicktes Foto</string>
     <string name="own_video">Geschicktes Video</string>
+    <string name="own_favorite">Hat auf dem Rahmen ein Herz</string>
     <string name="photo_show_now">Jetzt auf dem Rahmen zeigen</string>
     <string name="photo_delete">Vom Rahmen löschen</string>
 
@@ -91,6 +92,7 @@
     <string name="note_on_its_way">Unterwegs zum Rahmen</string>
     <string name="note_arrived">Auf dem Rahmen seit %1$s, noch nicht gelesen</string>
     <string name="note_read">Gelesen: %1$s</string>
+    <string name="note_repeat">Noch einmal zeigen</string>
     <string name="note_today">heute, %1$s</string>
 
     <!-- Sending -->
@@ -157,9 +159,9 @@
     <string name="pool_none">Hier sind keine Fotos.</string>
     <string name="pool_photo">Foto des Rahmens</string>
     <string name="pool_video">Video des Rahmens</string>
-    <string name="photo_is_favorite">Favorit</string>
-    <string name="photo_favorite_on">Zu den Favoriten</string>
-    <string name="photo_favorite_off">Aus den Favoriten nehmen</string>
+    <string name="photo_is_favorite">Lieblingsfoto</string>
+    <string name="photo_favorite_on">Zu den Lieblingsfotos</string>
+    <string name="photo_favorite_off">Aus den Lieblingsfotos nehmen</string>
     <string name="photo_hide">In der Diashow auslassen</string>
     <string name="photo_show_again">Wieder in der Diashow zeigen</string>
     <string name="photo_delete_everywhere">Löschen</string>
@@ -171,7 +173,7 @@
     <string name="pool_deleted">Gelöscht</string>
     <string name="pool_deleted_hint">Diese Fotos von Teilnehmern liegen im Papierkorb der Nextcloud. Wann sie endgültig verschwinden, bestimmt die Nextcloud.</string>
     <string name="pool_deleted_none">Hier erscheinen Fotos von Teilnehmern, die ein Verwalter gelöscht hat.</string>
-    <string name="pool_favorites_none">Noch keine Favoriten. Tippe unter „Alle“ auf ein Foto, oder wähle mehrere aus.</string>
+    <string name="pool_favorites_none">Noch keine Lieblingsfotos. Tippe unter „Alle“ auf ein Foto, oder wähle mehrere aus.</string>
     <string name="pool_select">Auswählen</string>
     <string name="pool_select_all">Alle</string>
     <string name="pool_selected">%1$d ausgewählt</string>
@@ -194,7 +196,11 @@
         <item quantity="other">%1$d Fotos</item>
     </plurals>
     <string name="folders_from">Von %1$s</string>
-    <string name="folders_favorites">Favoriten</string>
+    <string name="folders_favorites">Lieblingsfotos</string>
+    <plurals name="folders_hearts">
+        <item quantity="one">Nur das eine Foto mit Herz</item>
+        <item quantity="other">Nur die %1$d Fotos mit Herz</item>
+    </plurals>
     <string name="folders_root">Alle Dateien</string>
     <string name="folders_cloud">Ordner aus der Nextcloud</string>
     <string name="folders_deep">Unterordner einbeziehen</string>

@@ -12,10 +12,12 @@ import androidx.activity.result.contract.ActivityResultContracts.PickMultipleVis
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -45,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.companion.data.SendProblem
+import de.schnebeck.photoframe.companion.ui.HeartMark
 import de.schnebeck.photoframe.companion.ui.RemotePicture
 import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.ui.settings.rows.GroupTitle
@@ -65,6 +68,7 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val status by viewModel.status.collectAsStateWithLifecycle(initialValue = null)
     val notes by viewModel.notes.notes.collectAsStateWithLifecycle()
+    val favorites = state?.favorites.orEmpty()
     var opened by remember { mutableStateOf<Showable.OwnPhoto?>(null) }
     var isWriting by rememberSaveable { mutableStateOf(false) }
     var draft by rememberSaveable { mutableStateOf("") }
@@ -95,7 +99,7 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
                 GroupTitle(stringResource(R.string.pages_title))
                 PageButtons { viewModel.show(Showable.Page(it)) }
                 if (notes.isNotEmpty()) {
-                    NotesSection(notes)
+                    NotesSection(notes, viewModel.notes::repeat.takeIf { state?.repeatsNotes == true })
                 }
                 GroupTitle(stringResource(R.string.own_title))
             }
@@ -105,18 +109,23 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
         }
         items(photos.orEmpty(), key = { it }) { name ->
             val wish = Showable.OwnPhoto(name)
-            RemotePicture(
-                key = name,
-                description = stringResource(if (wish.isVideo) R.string.own_video else R.string.own_photo),
-                modifier = Modifier.aspectRatio(1f).clickable { opened = wish },
-                isVideo = wish.isVideo,
-            ) { viewModel.thumb(wish) }
+            Box(Modifier.aspectRatio(1f).clickable { opened = wish }) {
+                RemotePicture(
+                    key = name,
+                    description = stringResource(if (wish.isVideo) R.string.own_video else R.string.own_photo),
+                    modifier = Modifier.fillMaxSize(),
+                    isVideo = wish.isVideo,
+                ) { viewModel.thumb(wish) }
+                if (name in favorites) {
+                    HeartMark()
+                }
+            }
         }
     }
     if (isWriting) {
         NoteDialog(draft, viewModel.notes.isFull, { draft = it }, viewModel.notes::send) { isWriting = false }
     }
-    opened?.let { wish -> OwnPhotoSheet(wish, viewModel) { opened = null } }
+    opened?.let { wish -> OwnPhotoSheet(wish, wish.name in favorites, viewModel) { opened = null } }
 }
 
 private fun LazyGridScope.wide(content: @Composable () -> Unit) =
@@ -171,10 +180,15 @@ private fun PageButton(kind: Interlude, onShow: (Interlude) -> Unit, modifier: M
 }
 
 @Composable
-private fun OwnPhotoSheet(wish: Showable.OwnPhoto, viewModel: FrameViewModel, onClose: () -> Unit) {
+private fun OwnPhotoSheet(
+    wish: Showable.OwnPhoto,
+    isFavorite: Boolean,
+    viewModel: FrameViewModel,
+    onClose: () -> Unit,
+) {
     PhotoSheet(
         wish = wish,
-        lines = emptyList(),
+        lines = listOfNotNull(stringResource(R.string.own_favorite).takeIf { isFavorite }),
         load = viewModel::thumb,
         onShow = {
             onClose()

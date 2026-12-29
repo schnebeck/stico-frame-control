@@ -62,17 +62,20 @@ jemand auf den Bildschirm tippt. Unter *Deine Notizen* steht bei jeder Notiz, wi
 Die Zeilen ändern sich, solange die App offen ist. Eine Benachrichtigung schickt sie nicht. Jede Person sieht
 nur ihre eigenen Notizen, auch Verwalter.
 
+*Noch einmal zeigen* holt eine gelesene Notiz für 45 Sekunden auf den Rahmen zurück. Niemand muss sie dort ein zweites Mal
+bestätigen. Der Knopf fehlt, solange auf dem Rahmen eine ältere Fassung der App läuft.
+
 Die neueste Notiz steht oben. Zu sehen sind zuerst drei, *Alle … Notizen zeigen* öffnet die ganze Liste. Sie wächst
-nicht endlos: Der Rahmen behält von jeder Person die letzten 20 gelesenen Notizen und höchstens zehn ungelesene. Ältere
-gelesene verschwinden von selbst, auf dem Rahmen und auf dem Handy. Fotos und Videos bleiben dagegen, bis jemand sie
-löscht.
+nicht endlos: Das Handy zeigt die ungelesenen, höchstens zehn, und die letzten 20 gelesenen. Auf dem Rahmen bleiben
+gelesene Notizen ein Jahr. Dort klebt im Kalender an jedem Tag mit einer Notiz ein kleiner gelber Zettel. Fotos und
+Videos bleiben, bis jemand sie löscht.
 
 ## Fotos verwalten
 
-Unter *Alle Fotos* sehen Verwalter den Bestand des Rahmens nach Ordnern, dazu *Favoriten*, *Ausgeblendet*
+Unter *Alle Fotos* sehen Verwalter den Bestand des Rahmens nach Ordnern, dazu *Lieblingsfotos*, *Ausgeblendet*
 und *Gelöscht*. *Auswählen* oder langes Drücken nimmt mehrere Fotos auf einmal, höchstens 100.
 
-- **Favoriten**: Ein Herz ist eine Markierung an der Stelle, an der das Foto liegt. Es entsteht keine
+- **Lieblingsfotos**: Ein Herz ist eine Markierung an der Stelle, an der das Foto liegt. Es entsteht keine
   Kopie.
 - **Ausgeblendet**: Die Diashow lässt diese Fotos aus. In der Nextcloud bleiben sie unverändert.
 - **Gelöscht**: Löschen lassen sich nur Fotos, die Teilnehmer geschickt haben. Sie verschwinden vom Rahmen
@@ -83,12 +86,14 @@ und *Gelöscht*. *Auswählen* oder langes Drücken nimmt mehrere Fotos auf einma
 Fotos aus den Ordnern des Kontos lassen sich ausblenden, aber nicht löschen, denn diese Ordner liest der
 Rahmen nur.
 
-Hat der Rahmen mehr als 5.000 Fotos, nennt die Liste von sehr großen Ordnern nur die neuesten. Favoriten, ausgeblendete
+Hat der Rahmen mehr als 5.000 Fotos, nennt die Liste von sehr großen Ordnern nur die neuesten. Lieblingsfotos, ausgeblendete
 Fotos und die von Teilnehmern stehen immer darin. In der Diashow laufen auch die übrigen.
 
 ## Ordner wählen
 
 Unter *Ordner* legen Verwalter fest, welcher Ordner gerade läuft und welche Ordner der Nextcloud zur Diashow gehören.
+Mit *Lieblingsfotos* laufen nur die Fotos mit Herz.
+
 *Unterordner einbeziehen* nimmt bei einem Ordner auch alles darunter dazu, zum Beispiel ein Archiv nach Jahren. Der
 Schalter steht bei jedem Ordner und beim Hinzunehmen eines weiteren. Er erscheint, wenn auf dem Rahmen mindestens die
 Version 1.3.0 läuft. Welche Fotos dann mitlaufen, beschreibt das [Handbuch des

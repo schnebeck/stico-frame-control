@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,26 +34,23 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.schnebeck.photoframe.companion.R
+import de.schnebeck.photoframe.companion.ui.HeartMark
 import de.schnebeck.photoframe.companion.ui.RemotePicture
 import de.schnebeck.photoframe.companion.ui.frame.FrameViewModel
 import de.schnebeck.photoframe.companion.ui.frame.Showable
-import de.schnebeck.photoframe.core.R as CoreR
 import de.schnebeck.photoframe.link.CatalogPhoto
 import de.schnebeck.photoframe.link.FrameFolder
 import de.schnebeck.photoframe.link.LinkLayout
-import de.schnebeck.photoframe.ui.theme.FrameColors
 
 private val CellSize = 104.dp
 private val CellSpacing = 4.dp
 private val PagePadding = 20.dp
-private val HeartSize = 20.dp
 
 /** All photos of the frame, one part of them at a time, and what can be done with one or several. */
 @Composable
@@ -167,12 +163,7 @@ private fun PoolCell(
             viewModel.thumb(Showable.PoolPhoto(photo))
         }
         if (photo.isFavorite) {
-            Icon(
-                painterResource(CoreR.drawable.ic_heart),
-                stringResource(R.string.photo_is_favorite),
-                Modifier.align(Alignment.BottomEnd).padding(CellSpacing).size(HeartSize),
-                FrameColors.Brass,
-            )
+            HeartMark()
         }
         isSelected?.let { Checkbox(it, null, Modifier.align(Alignment.TopStart).padding(CellSpacing)) }
     }
