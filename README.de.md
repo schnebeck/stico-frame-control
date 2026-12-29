@@ -12,6 +12,9 @@ dazu. Auch kurze Notizen kommen so auf den Rahmen, und auf dem Handy ist zu sehe
 Alles läuft über die Nextcloud des Rahmens. Ein eigenes Konto braucht man dort nicht, ein VPN oder Google-Dienste auch
 nicht.
 
+**20 Tester gesucht:** Beide Apps sollen in den Google Play Store. Wer vorher 14 Tage lang mittesten möchte, findet
+alles Nötige im [Aufruf](https://github.com/schnebeck/stico-photo-frame/issues/1).
+
 <table>
   <tr>
     <td align="center" width="25%"><img src="docs/screenshots/de/phone_send.png" width="190" alt="Foto senden"><br><sub><b>Fotos schicken</b><br>aussuchen, Bildtext dazu, abschicken</sub></td>

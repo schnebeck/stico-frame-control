@@ -9,6 +9,9 @@ Photo Frame](https://github.com/schnebeck/stico-photo-frame) and controls it fro
 Nextcloud of the frame: no VPN, no Google services and no further server. Those invited need no account in the
 Nextcloud.
 
+**20 testers wanted:** Both apps are on their way to the Google Play Store. If you would like to test them for 14 days
+before that, the [call for testers](https://github.com/schnebeck/stico-photo-frame/issues/1) tells you how.
+
 <table>
   <tr>
     <td align="center" width="25%"><img src="docs/screenshots/en/phone_send.png" width="190" alt="Sending a photo"><br><sub><b>Send photos</b><br>with a caption, shown at once if you like</sub></td>
