@@ -37,6 +37,7 @@ import de.schnebeck.photoframe.companion.CompanionApp
 import de.schnebeck.photoframe.companion.Incoming
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.companion.data.PairedFrame
+import de.schnebeck.photoframe.companion.ui.AboutDialog
 import de.schnebeck.photoframe.link.Invitation
 import de.schnebeck.photoframe.ui.onboarding.CameraPane
 
@@ -57,12 +58,16 @@ fun PairingScreen(
     val viewModel = viewModel { PairingViewModel(app) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     var text by remember { mutableStateOf("") }
+    var isAboutOpen by remember { mutableStateOf(false) }
     LaunchedEffect(received) {
         if (received != null) {
             viewModel.onInvitation(received.invitation, onPaired)
         }
     }
     BackHandler(enabled = onCancel != null) { onCancel?.invoke() }
+    if (isAboutOpen) {
+        AboutDialog { isAboutOpen = false }
+    }
     Column(
         Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(PagePadding),
         verticalArrangement = Arrangement.spacedBy(PartSpacing),
@@ -92,5 +97,6 @@ fun PairingScreen(
         if (onCancel != null) {
             TextButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel)) }
         }
+        TextButton(onClick = { isAboutOpen = true }) { Text(stringResource(R.string.about_open)) }
     }
 }

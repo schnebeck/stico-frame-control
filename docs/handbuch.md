@@ -70,6 +70,9 @@ Die Einladungen liegen verschlüsselt auf dem Handy, der Schlüssel im Schlüsse
 App spricht nur mit der Nextcloud des Rahmens. Geht das Handy verloren, wird es am Rahmen unter
 *Einstellungen → Teilnehmer* ausgeschlossen.
 
+Ein Tipp auf den Namen des Rahmens und dann auf *Über diese App* zeigt Version, Lizenzen und die
+[Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md).
+
 ## Bauen
 
 Nötig sind ein JDK ab Version 17 und das Android-SDK mit der Plattform 37. Was die App mit dem Rahmen teilt, liegt in

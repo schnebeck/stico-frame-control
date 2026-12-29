@@ -35,11 +35,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.companion.data.PairedFrame
+import de.schnebeck.photoframe.companion.ui.AboutDialog
 
 private val TitlePadding = 20.dp
 private val PartSpacing = 16.dp
 
-/** Name of the frame. A tap opens the other frames and the way to connect or remove one. */
+/** Name of the frame. A tap opens the other frames, the way to connect or remove one, and the page about the app. */
 @Composable
 fun FrameTitle(
     frame: PairedFrame,
@@ -50,6 +51,7 @@ fun FrameTitle(
 ) {
     var isOpen by remember { mutableStateOf(false) }
     var isAsking by remember { mutableStateOf(false) }
+    var isAboutOpen by remember { mutableStateOf(false) }
     val choose = { action: () -> Unit ->
         isOpen = false
         action()
@@ -80,10 +82,15 @@ fun FrameTitle(
             }
             DropdownMenuItem({ Text(stringResource(R.string.menu_pair)) }, onClick = { choose(onPair) })
             DropdownMenuItem({ Text(stringResource(R.string.menu_remove)) }, onClick = { choose { isAsking = true } })
+            HorizontalDivider()
+            DropdownMenuItem({ Text(stringResource(R.string.about_open)) }, onClick = { choose { isAboutOpen = true } })
         }
     }
     if (isAsking) {
         RemoveDialog(frame.invitation.frame, onRemove) { isAsking = false }
+    }
+    if (isAboutOpen) {
+        AboutDialog { isAboutOpen = false }
     }
 }
 

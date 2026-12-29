@@ -33,6 +33,7 @@
     <string name="menu_open">Rahmen wechseln oder verbinden</string>
     <string name="menu_pair">Weiteren Rahmen verbinden</string>
     <string name="menu_remove">Diesen Rahmen entfernen</string>
+    <string name="about_open">Über diese App</string>
     <string name="remove_question">%1$s entfernen?</string>
     <string name="remove_hint">Deine Fotos bleiben auf dem Rahmen. Für eine Rückkehr brauchst du eine Einladung.</string>
     <string name="remove_action">Rahmen entfernen</string>

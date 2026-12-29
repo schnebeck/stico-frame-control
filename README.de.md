@@ -51,6 +51,7 @@ Apps](https://github.com/schnebeck/stico-photo-frame/blob/main/README.de.md#was-
 
 - [Handbuch](docs/handbuch.md), auch mit der Anleitung zum Bauen
 - [Bedienkonzept](docs/bedienkonzept.md)
+- [Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md)
 - [Programmteile, die beide Apps gemeinsam nutzen](https://github.com/schnebeck/stico-core)
 
 ## Lizenz

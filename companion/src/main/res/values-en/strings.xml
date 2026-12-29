@@ -33,6 +33,7 @@
     <string name="menu_open">Switch or connect a frame</string>
     <string name="menu_pair">Connect another frame</string>
     <string name="menu_remove">Remove this frame</string>
+    <string name="about_open">About this app</string>
     <string name="remove_question">Remove %1$s?</string>
     <string name="remove_hint">Your photos stay on the frame. Coming back takes an invitation.</string>
     <string name="remove_action">Remove frame</string>
