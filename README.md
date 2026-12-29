@@ -1,10 +1,13 @@
 <p align="right"><a href="README.de.md">Deutsch</a></p>
 
-# Frame Companion
+# Stico Frame Control
 
-Sends photos and notes from the phone to a [Photo Frame for Nextcloud](https://github.com/schnebeck/photo-frame) and
-controls it from afar. Everything runs through the Nextcloud of the frame: no VPN, no Google services and no further
-server. Those invited need no account in the Nextcloud.
+**Photos and notes from the phone to the frame**
+
+Stico is short for **St**ay-**i**n-**co**ntact. The app sends photos and notes from the phone to a frame with [Stico
+Photo Frame](https://github.com/schnebeck/stico-photo-frame) and controls it from afar. Everything runs through the
+Nextcloud of the frame: no VPN, no Google services and no further server. Those invited need no account in the
+Nextcloud.
 
 <table>
   <tr>
@@ -30,15 +33,15 @@ folders.</sub>
 ## Requirements
 
 - a phone with Android 7.0 or later
-- a [Photo Frame](https://github.com/schnebeck/photo-frame) and an invitation from it. Its page also says what the
-  Nextcloud needs.
+- a frame with [Stico Photo Frame](https://github.com/schnebeck/stico-photo-frame) and an invitation from it. Its page
+  also says what the Nextcloud needs.
 
 ## Download
 
-Open the package [`photo-frame-companion-….apk`](https://github.com/schnebeck/photo-frame-companion/releases/latest) on the phone. The first time, Android asks
-whether apps from this source may be installed.
+Open the package [`stico-frame-control-….apk`](https://github.com/schnebeck/stico-frame-control/releases/latest) on
+the phone. The first time, Android asks whether apps from this source may be installed.
 
-Invitations are created on the frame under *Settings → Participants → Invite a participant*. The Frame Companion scans
+Invitations are created on the frame under *Settings → Participants → Invite a participant*. The app scans
 the QR code that appears there.
 
 ## Building
@@ -46,17 +49,17 @@ the QR code that appears there.
 You need a JDK from version 17 and the Android SDK with platform 37:
 
 ```sh
-git clone --recurse-submodules https://github.com/schnebeck/photo-frame-companion.git
-cd photo-frame-companion
+git clone --recurse-submodules https://github.com/schnebeck/stico-frame-control.git
+cd stico-frame-control
 ./gradlew testDebugUnitTest assembleRelease
-adb install -r companion/build/outputs/apk/release/photo-frame-companion-*-release.apk
+adb install -r companion/build/outputs/apk/release/stico-frame-control-*-release.apk
 ```
 
 ## More
 
-- [Common description of both apps](https://github.com/schnebeck/photo-frame)
-- [Manual of the Frame Companion](docs/handbuch.md) and [design notes](docs/bedienkonzept.md), both in German
-- [Shared library](https://github.com/schnebeck/photo-frame-core)
+- [Common description of both apps](https://github.com/schnebeck/stico-photo-frame)
+- [Manual of Stico Frame Control](docs/handbuch.md) and [design notes](docs/bedienkonzept.md), both in German
+- [Shared library](https://github.com/schnebeck/stico-core)
 
 ## Licence
 

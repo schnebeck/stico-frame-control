@@ -1,22 +1,22 @@
-# Handbuch des Rahmen-Begleiters
+# Handbuch zu Stico Frame Control
 
-Was der Rahmen-Begleiter ist und was er braucht, steht in der [README](../README.de.md). Dieses Handbuch
+Was die App kann und was sie braucht, steht in der [README](../README.de.md). Dieses Handbuch
 beschreibt Einrichten, Bedienen und Bauen. Das Gegenstück auf dem Tablet hat ein eigenes
-[Handbuch](https://github.com/schnebeck/photo-frame/blob/main/docs/handbuch.md).
+[Handbuch](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/handbuch.md).
 
 ## Einrichten
 
-Auf dem Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den QR-Code mit dem
-Rahmen-Begleiter scannen. Jede Person bekommt einen eigenen Zugang, der nur zu ihrem Ordner führt. Was
-die Nextcloud dafür braucht und was Teilnehmer und Verwalter dürfen, steht im Handbuch des Rahmens unter
-[*Teilnehmer und der Rahmen-Begleiter*](https://github.com/schnebeck/photo-frame/blob/main/docs/handbuch.md#teilnehmer-und-der-rahmen-begleiter).
+Auf dem Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den QR-Code mit Stico Frame Control
+scannen. Jede Person bekommt einen eigenen Zugang, der nur zu ihrem Ordner führt. Was die Nextcloud dafür braucht und
+was Teilnehmer und Verwalter dürfen, steht im Handbuch des Rahmens unter [*Teilnehmer und Stico Frame
+Control*](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/handbuch.md#teilnehmer-und-stico-frame-control).
 
 Handy und Rahmen tragen dieselbe Versionsnummer.
 
 ## Fotos schicken
 
-Im Rahmen-Begleiter *Fotos aussuchen* antippen oder ein Foto in der Galerie mit dem Rahmen-Begleiter
-teilen. Vor dem Senden verkleinert die App das Foto auf höchstens 2560 Pixel. Aufnahmedatum und Bildtext
+In der App *Fotos aussuchen* antippen, oder in der Galerie ein Foto teilen und dort *Auf den Fotorahmen*
+wählen. Vor dem Senden verkleinert die App das Foto auf höchstens 2560 Pixel. Aufnahmedatum und Bildtext
 bleiben erhalten, Standort und Angaben zur Kamera nicht. Ohne Netz warten die Fotos und gehen später von
 selbst hinaus.
 
@@ -72,22 +72,23 @@ App spricht nur mit der Nextcloud des Rahmens. Geht das Handy verloren, wird es 
 
 ## Bauen
 
-Nötig sind ein JDK ab Version 17 und das Android-SDK mit der Plattform 37. Was die App mit dem Rahmen
-teilt, liegt in der Bibliothek [`photo-frame-core`](https://github.com/schnebeck/photo-frame-core). Sie ist als Git-Submodul im Ordner `core` eingebunden:
+Nötig sind ein JDK ab Version 17 und das Android-SDK mit der Plattform 37. Was die App mit dem Rahmen teilt, liegt in
+der Bibliothek [`stico-core`](https://github.com/schnebeck/stico-core). Sie ist als Git-Submodul im Ordner `core`
+eingebunden:
 
 ```sh
-git clone --recurse-submodules https://github.com/schnebeck/photo-frame-companion.git
-cd photo-frame-companion
+git clone --recurse-submodules https://github.com/schnebeck/stico-frame-control.git
+cd stico-frame-control
 ./gradlew testDebugUnitTest assembleDebug   # Tests und Testfassung
 ./gradlew assembleRelease                   # verkleinerte Fassung für das Gerät
 python3 core/tools/check_l10n.py            # Rechtschreibung der Umlaute und Zeichensatz
-adb install -r companion/build/outputs/apk/release/photo-frame-companion-*-release.apk
+adb install -r companion/build/outputs/apk/release/stico-frame-control-*-release.apk
 ```
 
 Wer an der Bibliothek arbeitet, baut mit einer Arbeitskopie an anderer Stelle:
 
 ```sh
-./gradlew -Pphotoframe.core=../photo-frame-core testDebugUnitTest
+./gradlew -Pphotoframe.core=../stico-core testDebugUnitTest
 ```
 
 Die Versionsnummer steht in `companion/build.gradle.kts` und ist dieselbe wie die des Rahmens.
@@ -96,10 +97,10 @@ Die Versionsnummer steht in `companion/build.gradle.kts` und ist dieselbe wie di
 
 Android spielt ein Update nur ein, wenn es mit demselben Schlüssel signiert ist wie die installierte App.
 
-- Die [Pakete zum Herunterladen](https://github.com/schnebeck/photo-frame-companion/releases) sind mit dem Schlüssel des Projekts
-  signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
-  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`.
-  Prüfen lässt er sich mit `apksigner verify --print-certs <Paket>`.
+- Die [Pakete zum Herunterladen](https://github.com/schnebeck/stico-frame-control/releases) sind mit dem Schlüssel des
+  Projekts signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
+  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`. Prüfen lässt er
+  sich mit `apksigner verify --print-certs <Paket>`.
 - Selbst gebaute Pakete sind mit dem Debug-Schlüssel des Rechners signiert, auf dem sie entstanden sind.
 
 Wer vom einen zum anderen wechselt, muss die App vorher deinstallieren und braucht danach eine neue Einladung. Den alten

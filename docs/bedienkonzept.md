@@ -1,4 +1,4 @@
-# Bedienkonzept des Rahmen-Begleiters
+# Bedienkonzept von Stico Frame Control
 
 Die App auf dem Handy richtet sich an Angehörige. Für sie gelten die üblichen Größen des Geräts.
 

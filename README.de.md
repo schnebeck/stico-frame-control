@@ -1,10 +1,13 @@
 <p align="right"><a href="README.md">English</a></p>
 
-# Rahmen-Begleiter
+# Stico Frame Control
 
-Der Rahmen-Begleiter schickt Fotos vom Handy auf einen
-[Fotorahmen für Nextcloud](https://github.com/schnebeck/photo-frame/blob/main/README.de.md), auf Wunsch mit ein paar
-Worten dazu. Auch kurze Notizen kommen so auf den Rahmen, und auf dem Handy ist zu sehen, ob sie gelesen sind.
+**Fotos und Notizen vom Handy auf den Rahmen**
+
+Stico steht für **St**ay-**i**n-**co**ntact, also in Kontakt bleiben. Foto aussuchen, abschicken, und schon ist es bei
+den Eltern im Wohnzimmer zu sehen: Die App bringt Fotos auf ein Tablet, auf dem der Fotorahmen [Stico Photo
+Frame](https://github.com/schnebeck/stico-photo-frame/blob/main/README.de.md) läuft, auf Wunsch mit ein paar Worten
+dazu. Auch kurze Notizen kommen so auf den Rahmen, und auf dem Handy ist zu sehen, ob sie gelesen sind.
 
 Alles läuft über die Nextcloud des Rahmens. Ein eigenes Konto braucht man dort nicht, ein VPN oder Google-Dienste auch
 nicht.
@@ -32,20 +35,20 @@ Die App spricht Deutsch und Englisch, je nachdem, wie das Handy eingestellt ist.
 
 ## So geht es los
 
-1. Das Paket `photo-frame-companion-….apk` von der
-   [Download-Seite](https://github.com/schnebeck/photo-frame-companion/releases/latest) laden und auf dem Handy öffnen.
+1. Das Paket `stico-frame-control-….apk` von der
+   [Download-Seite](https://github.com/schnebeck/stico-frame-control/releases/latest) laden und auf dem Handy öffnen.
    Nötig ist Android 7.0 oder neuer. Beim ersten Mal fragt Android, ob es Apps aus dieser Quelle zulassen soll.
 2. Am Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen.
-3. Den QR-Code, der dort erscheint, mit dem Rahmen-Begleiter scannen.
+3. Den QR-Code, der dort erscheint, mit Stico Frame Control scannen.
 
-Was die Nextcloud mitbringen muss, steht in der
-[gemeinsamen Beschreibung beider Apps](https://github.com/schnebeck/photo-frame/blob/main/README.de.md#was-man-dafür-braucht).
+Was die Nextcloud mitbringen muss, steht in der [gemeinsamen Beschreibung beider
+Apps](https://github.com/schnebeck/stico-photo-frame/blob/main/README.de.md#was-man-dafür-braucht).
 
 ## Zum Weiterlesen
 
 - [Handbuch](docs/handbuch.md), auch mit der Anleitung zum Bauen
 - [Bedienkonzept](docs/bedienkonzept.md)
-- [Programmteile, die beide Apps gemeinsam nutzen](https://github.com/schnebeck/photo-frame-core)
+- [Programmteile, die beide Apps gemeinsam nutzen](https://github.com/schnebeck/stico-core)
 
 ## Lizenz
 

@@ -7,7 +7,9 @@
 -->
 <resources>
     <!-- App -->
-    <string name="app_name">Rahmen-Begleiter</string>
+    <string name="app_name">Stico Frame Control</string>
+    <!-- Below the icon, where a long name is cut off -->
+    <string name="launcher_name">Stico Control</string>
     <string name="share_target">Auf den Fotorahmen</string>
     <string name="share_invitation">Einladung annehmen</string>
     <string name="action_cancel">Abbrechen</string>
@@ -195,9 +197,9 @@
     <string name="invite_name">Name, zum Beispiel Anna</string>
     <string name="invite_rights">Teilnehmer schicken Fotos und Notizen und lassen den Rahmen eigene Fotos, Wetter, Nachrichten, Spruch oder Überblick zeigen. Verwalter ernennt nur der Rahmen selbst.</string>
     <string name="invite_action">Einladen</string>
-    <string name="invite_steps">Lass %1$s diesen Code in der App „Rahmen-Begleiter“ scannen, oder verschicke die Einladung.</string>
+    <string name="invite_steps">Lass %1$s diesen Code in der App „Stico Frame Control“ scannen, oder verschicke die Einladung.</string>
     <string name="invite_code">QR-Code mit der Einladung</string>
     <string name="invite_warning">Wer die Einladung hat, erhält den Zugang. Schicke sie nur direkt an %1$s.</string>
     <string name="invite_share">Verschicken</string>
-    <string name="invite_message">Hallo %1$s, hiermit kannst du Fotos und Notizen auf den Rahmen „%2$s“ schicken. Öffne die App „Rahmen-Begleiter“ und füge dort diese Nachricht ein:\n\n%3$s</string>
+    <string name="invite_message">Hallo %1$s, hiermit kannst du Fotos und Notizen auf den Rahmen „%2$s“ schicken. Öffne die App „Stico Frame Control“ und füge dort diese Nachricht ein:\n\n%3$s</string>
 </resources>

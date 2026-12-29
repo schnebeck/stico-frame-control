@@ -7,7 +7,9 @@
 -->
 <resources>
     <!-- App -->
-    <string name="app_name">Frame Companion</string>
+    <string name="app_name">Stico Frame Control</string>
+    <!-- Below the icon, where a long name is cut off -->
+    <string name="launcher_name">Stico Control</string>
     <string name="share_target">To the photo frame</string>
     <string name="share_invitation">Accept invitation</string>
     <string name="action_cancel">Cancel</string>
@@ -195,9 +197,9 @@
     <string name="invite_name">Name, for example Anna</string>
     <string name="invite_rights">Participants send photos and notes and let the frame show these photos, the weather, the news, the quote or the overview. Managers are appointed only on the frame itself.</string>
     <string name="invite_action">Invite</string>
-    <string name="invite_steps">Let %1$s scan this code in the app “Frame Companion”, or send the invitation.</string>
+    <string name="invite_steps">Let %1$s scan this code in the app “Stico Frame Control”, or send the invitation.</string>
     <string name="invite_code">QR code with the invitation</string>
     <string name="invite_warning">Whoever has the invitation gets the access. Send it only to %1$s directly.</string>
     <string name="invite_share">Send</string>
-    <string name="invite_message">Hello %1$s, with this you can send photos and notes to the frame “%2$s”. Open the app “Frame Companion” and paste this message there:\n\n%3$s</string>
+    <string name="invite_message">Hello %1$s, with this you can send photos and notes to the frame “%2$s”. Open the app “Stico Frame Control” and paste this message there:\n\n%3$s</string>
 </resources>
