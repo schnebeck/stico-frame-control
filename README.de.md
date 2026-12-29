@@ -56,7 +56,7 @@ die Nextcloud mitbringen muss.
   Nextcloud, Rahmen und Handys
 - [Handbuch](docs/handbuch.md), auch mit der Anleitung zum Bauen
 - [Bedienkonzept](docs/bedienkonzept.md)
-- [Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md)
+- [Datenschutzerklärung](https://schnebeck.github.io/stico-core/privacy/de.html)
 - [Programmteile, die beide Apps gemeinsam nutzen](https://github.com/schnebeck/stico-core)
 
 ## Lizenz

@@ -65,7 +65,7 @@ adb install -r companion/build/outputs/apk/release/stico-frame-control-*-release
 - [Common description of both apps](https://github.com/schnebeck/stico-photo-frame)
 - [Setup guide](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/setup/README.md) for the Nextcloud, the
   frame and the phones
-- [Privacy policy](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/en.md)
+- [Privacy policy](https://schnebeck.github.io/stico-core/privacy/en.html)
 - [Manual of Stico Frame Control](docs/handbuch.md) and [design notes](docs/bedienkonzept.md), both in German
 - [Shared library](https://github.com/schnebeck/stico-core)
 
