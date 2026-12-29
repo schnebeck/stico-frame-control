@@ -30,10 +30,12 @@ import de.schnebeck.photoframe.companion.ui.frame.FrameViewModel
 import de.schnebeck.photoframe.companion.ui.frame.PhotoSheet
 import de.schnebeck.photoframe.companion.ui.frame.Showable
 import de.schnebeck.photoframe.link.CatalogPhoto
+import de.schnebeck.photoframe.ui.common.rememberTextLocale
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.time.format.FormatStyle
+import java.util.Locale
 
 private val PagePadding = 20.dp
 private val HintSpacing = 8.dp
@@ -115,7 +117,7 @@ fun PoolSheet(
     val origin = photo.sender?.let { stringResource(R.string.folders_from, it) } ?: photo.path
     PhotoSheet(
         wish = wish,
-        lines = listOfNotNull(photo.caption, dateText(photo.takenAt), origin),
+        lines = listOfNotNull(photo.caption, dateText(photo.takenAt, rememberTextLocale()), origin),
         load = viewModel::thumb,
         onShow = {
             onClose()
@@ -156,8 +158,9 @@ fun DeleteQuestion(photos: List<CatalogPhoto>, onDelete: () -> Unit, onClose: ()
     )
 }
 
-private fun dateText(takenAt: String?): String? = try {
-    takenAt?.let { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).format(LocalDateTime.parse(it)) }
+private fun dateText(takenAt: String?, locale: Locale): String? = try {
+    val format = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale)
+    takenAt?.let { format.format(LocalDateTime.parse(it)) }
 } catch (_: DateTimeParseException) {
     null
 }

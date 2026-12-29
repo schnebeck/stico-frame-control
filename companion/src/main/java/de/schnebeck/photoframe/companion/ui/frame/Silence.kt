@@ -7,14 +7,14 @@ package de.schnebeck.photoframe.companion.ui.frame
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import de.schnebeck.photoframe.companion.R
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.FrameState
 import de.schnebeck.photoframe.link.ReportGap
+import de.schnebeck.photoframe.ui.common.rememberClockFormats
 import java.time.Instant
-import java.util.Date
+import java.time.ZoneId
 
 /** Reason why the frame does not answer now although nothing is wrong. */
 sealed interface Silence {
@@ -39,8 +39,8 @@ fun FrameState.silence(now: Instant): Silence? {
 data class Message(@StringRes val id: Int, val arguments: List<Any> = emptyList()) {
     @Composable
     fun resolve(): String {
-        val format = android.text.format.DateFormat.getTimeFormat(LocalContext.current)
-        val values = arguments.map { if (it is Instant) format.format(Date.from(it)) else it }
+        val time = rememberClockFormats().time.withZone(ZoneId.systemDefault())
+        val values = arguments.map { if (it is Instant) time.format(it) else it }
         return stringResource(id, *values.toTypedArray())
     }
 }

@@ -33,7 +33,7 @@ folders.</sub>
 - send notes and see when they were read
 - for managers: favourites, hidden and deleted photos, folders, settings and invitations
 - several frames on one phone
-- German and English, depending on the language of the device
+- German on phones set to German, English on all others
 
 ## Requirements
 

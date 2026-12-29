@@ -5,7 +5,6 @@
 
 package de.schnebeck.photoframe.companion.ui.frame
 
-import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,14 +19,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.schnebeck.photoframe.companion.R
+import de.schnebeck.photoframe.ui.common.rememberClockFormats
 import de.schnebeck.photoframe.ui.settings.rows.GroupTitle
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 
 private const val SHORT_LIST = 3
 private const val SHORT_TEXT_LINES = 2
@@ -81,9 +83,9 @@ private fun progressOf(note: SentNote): String = when {
 /** Time of day, with the date in front of it unless it is today. */
 @Composable
 private fun momentText(moment: Instant): String {
-    val millis = moment.toEpochMilli()
-    val date = if (DateUtils.isToday(millis)) 0 else DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_WEEKDAY
-    val flags = DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_ALL or date
-    val text = DateUtils.formatDateTime(LocalContext.current, millis, flags)
-    return if (date == 0) stringResource(R.string.note_today, text) else text
+    val formats = rememberClockFormats()
+    val local = LocalDateTime.ofInstant(moment, ZoneId.systemDefault())
+    val time = formats.time.format(local)
+    val isToday = local.toLocalDate() == LocalDate.now()
+    return if (isToday) stringResource(R.string.note_today, time) else "${formats.day.format(local)}, $time"
 }

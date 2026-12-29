@@ -37,7 +37,7 @@ alles Nötige im [Aufruf](https://github.com/schnebeck/stico-photo-frame/issues/
 - als Verwalter Fotos, Ordner und Einstellungen des Rahmens pflegen und weitere Teilnehmer einladen
 - mehrere Rahmen versorgen
 
-Die App spricht Deutsch und Englisch, je nachdem, wie das Handy eingestellt ist.
+Die App spricht Deutsch, wenn das Handy auf Deutsch steht, sonst Englisch.
 
 ## So geht es los
 
