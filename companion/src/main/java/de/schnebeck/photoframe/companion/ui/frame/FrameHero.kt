@@ -10,8 +10,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -36,39 +36,58 @@ private const val FRAME_RATIO = 1.6f
 private val MouldingWidth = 10.dp
 private val BevelWidth = 1.dp
 private val TextPadding = 28.dp
+
+/** Keeps the text clear of the badge. */
+private val BadgeSpace = 48.dp
 private val IconSize = 56.dp
 
-/** The frame at home, with whatever this device has last put on it. */
+/** The frame at home, with whatever this device has last put on it, or dark if it shows nothing. */
 @Composable
-fun FrameHero(wish: Showable?, load: suspend (Showable) -> File?, modifier: Modifier = Modifier) {
+fun FrameHero(
+    wish: Showable?,
+    status: FrameStatus?,
+    load: suspend (Showable) -> File?,
+    modifier: Modifier = Modifier,
+) {
     Box(
         modifier
             .fillMaxWidth()
-            .aspectRatio(FRAME_RATIO)
             .background(FrameColors.Brass)
             .padding(MouldingWidth)
             .border(BevelWidth, FrameColors.BrassDim)
             .background(FrameColors.Panel),
         contentAlignment = Alignment.Center,
     ) {
-        when (wish) {
-            null -> Text(
-                text = stringResource(R.string.hero_empty),
-                modifier = Modifier.padding(TextPadding),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            is Showable.Page -> PageSign(wish.kind)
-            else -> RemotePicture(
-                key = wish,
-                description = stringResource(R.string.hero_photo),
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit,
-                isVideo = wish.isVideo,
-            ) { load(wish) }
+        // The usual size; a text in large type makes the frame higher
+        Spacer(Modifier.fillMaxWidth().aspectRatio(FRAME_RATIO))
+        if (status == null || status == FrameStatus.On) {
+            Wish(wish, load, Modifier.matchParentSize())
+        } else {
+            DarkDisplay(status)
+        }
+        if (status == FrameStatus.On) {
+            OnBadge(Modifier.align(Alignment.BottomStart))
         }
     }
+}
+
+@Composable
+private fun Wish(wish: Showable?, load: suspend (Showable) -> File?, modifier: Modifier) = when (wish) {
+    null -> Text(
+        text = stringResource(R.string.hero_empty),
+        modifier = Modifier.padding(horizontal = TextPadding, vertical = BadgeSpace),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    is Showable.Page -> PageSign(wish.kind)
+    else -> RemotePicture(
+        key = wish,
+        description = stringResource(R.string.hero_photo),
+        modifier = modifier,
+        contentScale = ContentScale.Fit,
+        isVideo = wish.isVideo,
+    ) { load(wish) }
 }
 
 @Composable

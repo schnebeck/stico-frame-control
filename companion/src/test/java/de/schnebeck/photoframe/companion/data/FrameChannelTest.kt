@@ -20,13 +20,20 @@ import io.mockk.mockk
 import io.mockk.slot
 import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class FrameChannelTest {
     private val folder = mockk<DavFolder>(relaxed = true)
     private val channel = FrameChannel(folder) { error("No catalogue in this test") }
@@ -51,6 +58,25 @@ class FrameChannelTest {
         coVerify(exactly = 0) { folder.discard(any()) }
         assertNull(channel.run(FrameCommand.ShowPhoto("a"), 5.seconds))
         coVerify(exactly = 1) { folder.discard(match { it.startsWith("commands/") }) }
+    }
+
+    @Test
+    fun `any answer to a greeting is a sign of life`() = runTest {
+        val failed = LinkJson.encode(Reply.serializer(), Reply(Outcome.FAILED))
+        coEvery { folder.readText(any(), any()) } returns failed
+        assertTrue(channel.greet())
+        coVerify(exactly = 0) { folder.discard(match { it.startsWith("commands/") }) }
+    }
+
+    @Test
+    fun `a greeting without an answer does not stay in the cloud`() = runTest {
+        coEvery { folder.readText(any(), any()) } throws HttpStatusException(404)
+        assertFalse(channel.greet(5.seconds))
+        coVerify(exactly = 1) { folder.discard(match { it.startsWith("commands/") }) }
+        val greeting = launch { channel.greet() }
+        runCurrent()
+        greeting.cancelAndJoin()
+        coVerify(exactly = 2) { folder.discard(match { it.startsWith("commands/") }) }
     }
 
     @Test

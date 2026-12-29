@@ -21,7 +21,9 @@ import java.io.File
 import java.net.HttpURLConnection
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.KSerializer
 import okhttp3.OkHttpClient
@@ -81,6 +83,20 @@ class FrameChannel(
      */
     suspend fun run(command: FrameCommand, patience: Duration = PATIENCE): Reply? =
         follow(post(command), command, patience)
+
+    /** Whether the frame answers at all. Whatever it says, it is running. The greeting never stays behind. */
+    suspend fun greet(patience: Duration = PATIENCE): Boolean {
+        val name = post(FrameCommand.Greet)
+        var hasAnswered = false
+        try {
+            hasAnswered = withTimeoutOrNull(patience) { awaitReply(name) } != null
+        } finally {
+            if (!hasAnswered) {
+                withContext(NonCancellable) { folder.discard("${LinkLayout.COMMANDS}/$name") }
+            }
+        }
+        return hasAnswered
+    }
 
     /** Like [run] for a [command] that has already been posted as [name]. */
     suspend fun follow(name: String, command: FrameCommand, patience: Duration = PATIENCE): Reply? {

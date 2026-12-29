@@ -63,6 +63,7 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
     val photos by viewModel.photos.collectAsStateWithLifecycle()
     val onDisplay by viewModel.onDisplay.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val status by viewModel.status.collectAsStateWithLifecycle(initialValue = null)
     val notes by viewModel.notes.notes.collectAsStateWithLifecycle()
     var opened by remember { mutableStateOf<Showable.OwnPhoto?>(null) }
     var isWriting by rememberSaveable { mutableStateOf(false) }
@@ -80,7 +81,7 @@ fun OwnPhotosPage(viewModel: FrameViewModel, onPicked: (List<Uri>) -> Unit) {
     ) {
         wide {
             Column(verticalArrangement = Arrangement.spacedBy(PartSpacing)) {
-                FrameHero(onDisplay, viewModel::thumb)
+                FrameHero(onDisplay, status, viewModel::thumb)
                 ChooseButton(showsVideos = state?.showsVideos == true) { picker.launch(PickVisualMediaRequest(it)) }
                 SendingLine(viewModel)
                 FilledTonalButton(

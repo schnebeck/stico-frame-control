@@ -60,6 +60,15 @@
     <string name="tab_settings">Frame</string>
     <string name="hero_empty">Here you see what you have put on the frame.</string>
     <string name="hero_photo">Photo on the frame</string>
+    <string name="status_on">On</string>
+    <string name="status_dark">On standby</string>
+    <string name="status_dark_hint">The display is dark. By day it lights up for what you show, at night it stays dark.</string>
+    <string name="status_night">Resting until %1$s</string>
+    <string name="status_night_hint">The display is off for the night.</string>
+    <string name="status_off">Off</string>
+    <string name="status_off_hint">The display is switched off, or another app covers the frame.</string>
+    <string name="status_lost">No answer</string>
+    <string name="status_lost_hint">The frame probably has no power or no Wi-Fi.</string>
     <string name="pages_title">Show on the frame</string>
     <string name="page_overview">Overview</string>
     <string name="page_weather">Weather</string>

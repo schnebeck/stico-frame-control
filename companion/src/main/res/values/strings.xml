@@ -60,6 +60,15 @@
     <string name="tab_settings">Rahmen</string>
     <string name="hero_empty">Hier siehst du, was du auf den Rahmen gebracht hast.</string>
     <string name="hero_photo">Foto auf dem Rahmen</string>
+    <string name="status_on">An</string>
+    <string name="status_dark">Im Ruhezustand</string>
+    <string name="status_dark_hint">Der Bildschirm ist dunkel. Tagsüber weckt ihn, was du zeigst, nachts bleibt er dunkel.</string>
+    <string name="status_night">Ruht bis %1$s Uhr</string>
+    <string name="status_night_hint">Der Bildschirm ist über Nacht aus.</string>
+    <string name="status_off">Aus</string>
+    <string name="status_off_hint">Der Bildschirm ist ausgeschaltet, oder eine andere App liegt vor dem Rahmen.</string>
+    <string name="status_lost">Keine Antwort</string>
+    <string name="status_lost_hint">Vermutlich fehlt dem Rahmen Strom oder WLAN.</string>
     <string name="pages_title">Auf dem Rahmen zeigen</string>
     <string name="page_overview">Überblick</string>
     <string name="page_weather">Wetter</string>

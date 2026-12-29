@@ -28,6 +28,7 @@ folders.</sub>
 
 - choose photos or share them from the gallery, even without a network; they then leave by themselves later
 - send videos, at most their first minute; the frame plays them without sound until somebody turns it on there
+- see whether the frame is on, resting for the night or not answering
 - show your own photos, the overview, the weather, the news or the quote of the day on the frame
 - send notes and see when they were read
 - for managers: favourites, hidden and deleted photos, folders, settings and invitations

@@ -4,6 +4,9 @@ Die App auf dem Handy richtet sich an Angehörige. Für sie gelten die üblichen
 
 - Die Startseite zeigt einen messingfarbenen Rahmen mit dem, was dieses Handy zuletzt auf das Display
   gebracht hat. Darunter steht die häufigste Handlung: *Fotos aussuchen*, danach *Notiz schreiben*.
+- Ist der Bildschirm am Rahmen dunkel, ist er es auch in diesem Bild: Ein Zeichen und ein Satz nennen den Grund. Ein
+  Foto, das dort gerade niemand sieht, würde etwas Falsches versprechen. *An* steht nur da, wenn der Rahmen eben
+  geantwortet hat; ist sich die App nicht sicher, behauptet sie nichts.
 - Vor dem Senden eines Videos steht da, was auf dem Rahmen ankommt: höchstens eine Minute, verkleinert, ohne
   Aufnahmeort und zunächst stumm. Den Ton kann das Handy nicht einschalten. Wer nicht im Raum ist, weiß nicht, ob
   dort gerade jemand schläft oder telefoniert.

@@ -25,7 +25,9 @@ import java.net.HttpURLConnection
 import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -72,6 +74,12 @@ class FrameViewModel(private val app: CompanionApp, private val frame: PairedFra
     val waiting = app.outbox.waiting.map { it[frame.id] ?: 0 }.distinctUntilChanged()
     val sendProblem = app.outbox.problem
     val control = RemoteControl(viewModelScope, channel) { mutableState.value?.silence(Instant.now()) }
+    private val pulse = FramePulse(channel, control)
+
+    /** What the frame shows at the moment, null while that is not certain. */
+    val status: Flow<FrameStatus?> = combine(state, pulse.hasAnswered, isReachable) { current, hasAnswered, reachable ->
+        if (reachable) current?.status(hasAnswered, Instant.now()) else null
+    }
     val manager = FrameManager(viewModelScope, channel, control)
     val pool = PhotoPool(viewModelScope, channel, control)
     val notes = NoteBoard(viewModelScope, frame.id, app.pendingNotes, control, mutableState)
@@ -98,12 +106,15 @@ class FrameViewModel(private val app: CompanionApp, private val frame: PairedFra
      * Keeps the view up to date while the caller is on display. After a transfer or a command it
      * looks at once and again as soon as the frame has written its state.
      */
-    suspend fun watch() = combine(waiting, control.completed, ::Pair).collectLatest {
-        refresh()
-        delay(SETTLING_TIME)
-        while (true) {
+    suspend fun watch() = coroutineScope {
+        launch { pulse.watch(state) }
+        combine(waiting, control.completed, ::Pair).collectLatest {
             refresh()
-            delay(REFRESH_INTERVAL)
+            delay(SETTLING_TIME)
+            while (true) {
+                refresh()
+                delay(REFRESH_INTERVAL)
+            }
         }
     }
 

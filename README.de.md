@@ -31,6 +31,7 @@ alles Nötige im [Aufruf](https://github.com/schnebeck/stico-photo-frame/issues/
 
 - Fotos aussuchen oder direkt aus der Galerie teilen. Ohne Empfang warten sie und gehen später von selbst hinaus.
 - Videos schicken, höchstens die erste Minute. Der Rahmen spielt sie stumm, bis dort jemand den Ton einschaltet.
+- sehen, ob der Rahmen an ist, über Nacht ruht oder nicht antwortet
 - eigene Fotos, Überblick, Wetter, Nachrichten oder den Spruch des Tages auf den Rahmen holen
 - Notizen schreiben und nachsehen, wann sie gelesen wurden
 - als Verwalter Fotos, Ordner und Einstellungen des Rahmens pflegen und weitere Teilnehmer einladen

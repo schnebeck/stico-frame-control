@@ -16,6 +16,24 @@ Control*](https://github.com/schnebeck/stico-photo-frame/blob/main/docs/handbuch
 
 Handy und Rahmen tragen dieselbe Versionsnummer.
 
+## Was der Rahmen gerade macht
+
+Das Bild oben auf der Startseite steht für den Rahmen zu Hause. Läuft er, zeigt es, was du zuletzt auf ihn gebracht
+hast. Sonst nennt es den Grund, warum dort gerade nichts zu sehen ist:
+
+| Anzeige | Bedeutung |
+| --- | --- |
+| An, mit grünem Punkt | Der Rahmen läuft und hat gerade geantwortet. |
+| Im Ruhezustand | Der Bildschirm ist dunkel, der Rahmen nimmt aber Aufträge an. |
+| Ruht bis … Uhr | Der Bildschirm ist über Nacht aus. |
+| Aus | Der Bildschirm ist ausgeschaltet, oder eine andere App liegt vor dem Rahmen. |
+| Keine Antwort | Der Rahmen meldet sich nicht. Vermutlich fehlt ihm Strom oder WLAN. |
+
+Ob der Rahmen läuft, fragt die App ihn beim Öffnen und danach alle fünf Minuten. Antwortet er 20 Sekunden lang nicht,
+erscheint *Keine Antwort*; danach fragt sie öfter nach. Steht kein Zustand im Bild, weiß die App es nicht sicher: Sie
+wartet noch auf die Antwort, erreicht die Nextcloud nicht, oder dem Rahmen fehlt Client Push. Dann sieht er nur alle 30
+Minuten nach und könnte gar nicht rechtzeitig antworten.
+
 ## Fotos und Videos schicken
 
 In der App *Fotos oder Videos aussuchen* antippen, oder in der Galerie etwas teilen und dort *Auf den Fotorahmen*
@@ -43,6 +61,11 @@ jemand auf den Bildschirm tippt. Unter *Deine Notizen* steht bei jeder Notiz, wi
 
 Die Zeilen ändern sich, solange die App offen ist. Eine Benachrichtigung schickt sie nicht. Jede Person sieht
 nur ihre eigenen Notizen, auch Verwalter.
+
+Die neueste Notiz steht oben. Zu sehen sind zuerst drei, *Alle … Notizen zeigen* öffnet die ganze Liste. Sie wächst
+nicht endlos: Der Rahmen behält von jeder Person die letzten 20 gelesenen Notizen und höchstens zehn ungelesene. Ältere
+gelesene verschwinden von selbst, auf dem Rahmen und auf dem Handy. Fotos und Videos bleiben dagegen, bis jemand sie
+löscht.
 
 ## Fotos verwalten
 
