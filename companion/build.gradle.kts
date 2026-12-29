@@ -18,8 +18,8 @@ android {
         minSdk = 24
         targetSdk = 34
         // The frame and its companion carry the same version, because they speak the same protocol
-        versionCode = 14
-        versionName = "1.0.2"
+        versionCode = 15
+        versionName = "1.0.3"
     }
 
     buildTypes {
@@ -61,7 +61,7 @@ android {
 }
 
 // The packages carry the name of the project and the version
-base.archivesName = "photo-frame-companion-${android.defaultConfig.versionName}"
+base.archivesName = "stico-frame-control-${android.defaultConfig.versionName}"
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
